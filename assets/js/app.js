@@ -178,6 +178,18 @@
   const closeBag = () => { bagEl.hidden = true; document.body.style.overflow = ""; lastFocus?.focus(); };
   $$("[data-open-bag]").forEach((b) => b.addEventListener("click", openBag));
   $$("[data-close-bag]").forEach((b) => b.addEventListener("click", closeBag));
+  $$("[data-go-shop]").forEach((a) => a.addEventListener("click", (e) => {
+    e.preventDefault();
+    bagEl.hidden = true; document.body.style.overflow = "";
+    const shop = $("#carta");
+    setTimeout(() => {
+      const from = scrollY;
+      shop.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+      history.replaceState(null, "", "#carta");
+      // respaldo: si el navegador no animó el desplazamiento, saltar directo
+      setTimeout(() => { if (Math.abs(scrollY - from) < 2) shop.scrollIntoView({ behavior: "instant" }); }, 450);
+    }, 30);
+  }));
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !bagEl.hidden) closeBag(); });
 
   $("[data-bag-form]").addEventListener("submit", (e) => {

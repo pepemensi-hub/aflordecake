@@ -730,7 +730,7 @@ figure { margin: 0; }
 }
 
 /* Reloj y cómo llegar: 15% más chicos, sin sello */
-.hero__aside { zoom: .85; }
+.hero__aside { zoom: .7225; }
 
 /* =========================================================
    Mapa del trineo (modo navideño): Polo Norte → Escobar
@@ -870,4 +870,34 @@ figure { margin: 0; }
 /* Mobile: reloj y cómo llegar 30% más chicos */
 @media (max-width: 900px) {
   .hero__aside { zoom: .595; width: 100%; max-width: 395px; }
+}
+
+/* Carrito vacío: botón a la tienda */
+.bag__empty { display: grid; gap: 16px; justify-items: start; }
+.bag__empty[hidden] { display: none; }
+.bag__empty p { margin: 0; }
+.bag__shop { background: var(--ai); color: var(--paper); }
+.bag__shop:hover { background: var(--ai-deep); }
+
+/* Instagram flotante, arriba de WhatsApp */
+.ig-float {
+  position: fixed; right: 26px; bottom: 98px; z-index: 30;
+  width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; color: #fff;
+  background: radial-gradient(circle at 30% 107%, #fdf497 0%, #fdf497 5%, #fd5949 45%, #d6249f 60%, #285aeb 90%);
+  box-shadow: 0 10px 26px -8px rgba(214, 36, 159, .55);
+  transition: transform .3s var(--ease);
+}
+.ig-float:hover { transform: translateY(-3px); }
+.ig-float svg { width: 28px; height: 28px; }
+@media (max-width: 700px) { .ig-float { width: 50px; height: 50px; right: 20px; bottom: 86px; } .ig-float svg { width: 26px; height: 26px; } }
+
+/* WhatsApp 10% más chico; Instagram alineado arriba */
+.wa-float { width: 56px; height: 56px; }
+.wa-float svg { width: 29px; height: 29px; }
+.ig-float { width: 50px; height: 50px; right: 25px; bottom: 90px; }
+.ig-float svg { width: 26px; height: 26px; }
+@media (max-width: 700px) {
+  .wa-float { width: 52px; height: 52px; right: 16px; bottom: 16px; }
+  .ig-float { width: 46px; height: 46px; right: 19px; bottom: 78px; }
+  .ig-float svg { width: 24px; height: 24px; }
 }

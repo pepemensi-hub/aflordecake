@@ -5,7 +5,7 @@
 window.AFDC_CONFIG = {
   // Número de WhatsApp en formato internacional, sin "+", espacios ni guiones.
   // Ej: Argentina celular → 549 + característica sin 0 + número sin 15 → 5491123456789
-  whatsapp: "5491100000000",
+  whatsapp: "5493484318043",
 
   instagram: "aflordecake",
 
