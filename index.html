@@ -3,26 +3,27 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>A Flor de Cake — Pastelería flowermade en Escobar</title>
-  <meta name="description" content="Pastelería de autor en Escobar: tortas con flores de buttercream, Lambeth vintage, entremets y flores comestibles. Encargos por WhatsApp y workshops presenciales.">
-  <meta name="theme-color" content="#f7f4ec">
+  <title>A Flor de Cake: La pastelería de Escobar</title>
+  <meta name="description" content="Pastelería de autor en Escobar: tartas, tortas, macarons y panadería hechas todos los días. Tortas por encargo y pedidos por WhatsApp.">
+  <meta name="theme-color" content="#03447c">
   <link rel="icon" href="assets/img/emblem.svg" type="image/svg+xml">
-  <meta property="og:title" content="A Flor de Cake — Pastelería flowermade">
-  <meta property="og:description" content="Tortas que florecen. Encargos en Escobar y workshops.">
-  <meta property="og:image" content="assets/img/logo.png">
+  <meta property="og:title" content="A Flor de Cake: La pastelería de Escobar">
+  <meta property="og:description" content="Vitrina, café y tortas por encargo. Pedidos por WhatsApp.">
+  <meta property="og:image" content="assets/img/vitrina.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Arvo: respaldo mientras no estén cargados los archivos de Alexandria FLF en /assets/fonts -->
+  <!-- Arvo: respaldo de Alexandria FLF. Noto Serif JP: sólo los caracteres japoneses usados (subset). -->
   <link href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500&text=%E8%8A%B1%E3%81%A8%E8%8F%93%E5%AD%90%E5%93%81%E6%9B%B8%E3%81%8D%E5%BA%97%E6%B3%A8%E6%96%87%E6%9D%A5%E4%B8%80%E4%BA%8C%E4%B8%89%E5%9B%9B%E4%BA%94%E5%AD%A3%E7%AF%80%E5%91%B3&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "Bakery",
     "name": "A Flor de Cake",
-    "description": "Pastelería flowermade & workshops",
+    "description": "Pastelería de autor y café",
     "address": { "@type": "PostalAddress", "addressLocality": "Escobar", "addressRegion": "Buenos Aires", "addressCountry": "AR" },
-    "image": "assets/img/logo.png"
+    "image": "assets/img/vitrina.webp"
   }
   </script>
 </head>
@@ -31,17 +32,11 @@
 <!-- Emblema: seis batidores que forman una flor (redibujado del isotipo) -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
-    <radialGradient id="g-emblem" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="98">
-      <stop offset="0.12" stop-color="#e3d99a"/>
-      <stop offset="0.45" stop-color="#9cc8bd"/>
-      <stop offset="0.8" stop-color="#3f87b5"/>
-      <stop offset="1" stop-color="#166faa"/>
-    </radialGradient>
-    <g id="whisk" fill="none" stroke="url(#g-emblem)" stroke-linecap="round">
-      <path stroke-width="1.6" d="M62 0C44-4 18-6 15 0S44 4 62 0"/>
-      <path stroke-width="1.6" d="M62 0C44-9 17-12 14 0S44 9 62 0"/>
-      <path stroke-width="1.6" d="M62 0C44-14 17-18 14 0S44 14 62 0"/>
-      <path stroke-width="1.6" d="M62 0C46-19 19-24 15 0S46 19 62 0"/>
+    <g id="whisk" fill="none" stroke="currentColor" stroke-linecap="round">
+      <path stroke-width="1.8" d="M62 0C44-4 18-6 15 0S44 4 62 0"/>
+      <path stroke-width="1.8" d="M62 0C44-9 17-12 14 0S44 9 62 0"/>
+      <path stroke-width="1.8" d="M62 0C44-14 17-18 14 0S44 14 62 0"/>
+      <path stroke-width="1.8" d="M62 0C46-19 19-24 15 0S46 19 62 0"/>
       <path stroke-width="7" d="M66 0H94"/>
     </g>
     <symbol id="emblem" viewBox="-100 -100 200 200">
@@ -55,7 +50,7 @@
   </defs>
 </svg>
 
-<a class="skip" href="#tienda">Ir a la tienda</a>
+<a class="skip" href="#carta">Ir a la carta</a>
 
 <header class="nav" id="top">
   <div class="nav__inner">
@@ -64,10 +59,10 @@
       <span class="nav__word"><small>a</small> Flor <small>de</small> Cake</span>
     </a>
     <nav class="nav__links" aria-label="Principal">
-      <a href="#tienda">Tienda</a>
-      <a href="#workshops">Workshops</a>
-      <a href="#atelier">Atelier</a>
-      <a href="#encargos">Cómo encargar</a>
+      <a href="#carta">La carta</a>
+      <a href="#encargos">Encargos</a>
+      <a href="#casa">La casa</a>
+      <a href="#visitanos">Visitanos</a>
     </nav>
     <button class="nav__bag" type="button" data-open-bag aria-label="Ver pedido">
       Pedido <span class="nav__count" data-bag-count>0</span>
@@ -79,133 +74,149 @@
 
   <!-- HERO -->
   <section class="hero">
-    <div class="hero__text">
-      <p class="eyebrow">Pastelería flowermade · Escobar</p>
-      <h1 class="hero__title">Tortas que <em>florecen</em><br>antes de cortarse.</h1>
-      <p class="hero__lead">Flores de buttercream hechas una por una, piping vintage, entremets y flores comestibles de estación. Encargos con anticipación y workshops en nuestro taller.</p>
-      <div class="hero__cta">
-        <a href="#tienda" class="btn btn--solid">Ver la tienda</a>
-        <a href="#" class="btn btn--line" data-wa="Hola! Quiero consultar por una torta.">Consultar por WhatsApp</a>
+    <img class="deco deco--tr" src="assets/img/flores-sup.jpg" alt="" aria-hidden="true">
+    <img class="deco deco--bl" src="assets/img/flores-inf.jpg" alt="" aria-hidden="true">
+    <div class="hero__inner">
+      <div class="hero__text">
+        <p class="eyebrow">A Flor de Cake</p>
+        <h1 class="hero__title"><span class="sr-only">A Flor de Cake: </span>La pastelería<br>de <em>Escobar</em>.</h1>
+        <p class="hero__sub">La vitrina cambia todos los días. El antojo, no.</p>
+        <p class="hero__lead">Tartas, tortas, macarons y panadería hechas a mano cada mañana, con flores comestibles y frutas de estación. Pasá por el local o pedí por WhatsApp.</p>
+        <div class="hero__cta">
+          <a href="#carta" class="btn btn--light">Ver la carta</a>
+          <a href="#" class="btn btn--ghost" data-wa="Hola! Quería hacer un pedido.">Pedir por WhatsApp</a>
+        </div>
       </div>
+      <figure class="hero__media">
+        <div class="frame">
+          <img src="assets/img/vitrina.webp" alt="Vitrina de A Flor de Cake con tartas de limón, macarons y tortas de chocolate decoradas con flores" width="1080" height="1350" fetchpriority="high">
+        </div>
+        <span class="hanko" aria-hidden="true">花</span>
+        <span class="tate tate--hero" aria-hidden="true">花と菓子</span>
+      </figure>
     </div>
-    <figure class="hero__media">
-      <div class="arch" data-photo="assets/img/hero.jpg">
-        <svg class="arch__emblem" aria-hidden="true"><use href="#emblem"/></svg>
-      </div>
-      <svg class="hero__orbit" viewBox="0 0 300 300" aria-hidden="true">
-        <defs><path id="circle-text" d="M150,150 m-118,0 a118,118 0 1,1 236,0 a118,118 0 1,1 -236,0"/></defs>
-        <text><textPath href="#circle-text" textLength="736" lengthAdjust="spacing">hecho a mano · flor por flor · hecho a mano · flor por flor · </textPath></text>
-      </svg>
-    </figure>
   </section>
 
-  <div class="ribbon" aria-hidden="true">
-    <div class="ribbon__track">
-      <span>Buttercream floral</span><svg><use href="#emblem"/></svg>
-      <span>Lambeth vintage</span><svg><use href="#emblem"/></svg>
-      <span>Flores comestibles</span><svg><use href="#emblem"/></svg>
-      <span>Bento cakes</span><svg><use href="#emblem"/></svg>
-      <span>Entremets</span><svg><use href="#emblem"/></svg>
-      <span>Frutas de estación</span><svg><use href="#emblem"/></svg>
-      <span>Buttercream floral</span><svg><use href="#emblem"/></svg>
-      <span>Lambeth vintage</span><svg><use href="#emblem"/></svg>
-      <span>Flores comestibles</span><svg><use href="#emblem"/></svg>
-      <span>Bento cakes</span><svg><use href="#emblem"/></svg>
-      <span>Entremets</span><svg><use href="#emblem"/></svg>
-      <span>Frutas de estación</span><svg><use href="#emblem"/></svg>
-    </div>
-  </div>
+  <!-- CARTA -->
+  <section class="carta" id="carta">
+    <div class="wrap">
+      <header class="section-head">
+        <span class="tate" aria-hidden="true">品書き</span>
+        <div>
+          <p class="eyebrow"><span class="kanji-n">一</span> La carta</p>
+          <h2>Lo que sale del horno</h2>
+          <p class="section-head__note">Elegí, sumalo al pedido y lo cerramos por WhatsApp. No cobramos online: coordinamos seña, día y retiro en la conversación.</p>
+        </div>
+      </header>
 
-  <!-- TIENDA -->
-  <section class="shop" id="tienda">
-    <div class="section-head">
-      <p class="eyebrow">01 — Tienda</p>
-      <h2>La carta de estación</h2>
-      <p class="section-head__note">Elegí, sumá al pedido y lo cerramos por WhatsApp. Sin pagos online: coordinamos seña, fecha y retiro o envío en la conversación.</p>
-    </div>
+      <div class="filters" role="tablist" aria-label="Categorías" data-filters></div>
 
-    <div class="filters" role="tablist" aria-label="Categorías" data-filters></div>
-
-    <div class="grid" data-grid aria-live="polite">
-      <!-- skeletons mientras carga la planilla -->
-      <div class="card card--ghost"></div><div class="card card--ghost"></div><div class="card card--ghost"></div>
+      <div class="grid" data-grid aria-live="polite">
+        <div class="card card--ghost"></div><div class="card card--ghost"></div><div class="card card--ghost"></div>
+      </div>
+      <p class="carta__status" data-status hidden></p>
     </div>
-    <p class="shop__status" data-status hidden></p>
+  </section>
+
+  <!-- PAUSA -->
+  <section class="pause">
+    <figure class="pause__photo">
+      <img src="assets/img/carrot-cake.webp" alt="Porción de carrot cake con frosting, cáscara de naranja y flores comestibles" width="1080" height="1350" loading="lazy">
+    </figure>
+    <div class="pause__text">
+      <p class="pause__quote">Una porción dura un rato.<br><em>Las ganas, todo el año.</em></p>
+      <a href="#" class="btn btn--light" data-wa="Hola! Quiero pedir una porción de carrot cake.">Pedí la tuya</a>
+    </div>
   </section>
 
   <!-- ENCARGOS -->
-  <section class="steps" id="encargos">
-    <div class="section-head">
-      <p class="eyebrow">02 — Cómo encargar</p>
-      <h2>Del pedido a la mesa</h2>
+  <section class="encargos" id="encargos">
+    <div class="wrap">
+      <header class="section-head">
+        <span class="tate" aria-hidden="true">注文</span>
+        <div>
+          <p class="eyebrow"><span class="kanji-n">二</span> Tortas por encargo</p>
+          <h2>Tu torta, pensada<br>con tiempo.</h2>
+        </div>
+      </header>
+      <ol class="steps">
+        <li>
+          <span class="steps__n" aria-hidden="true">一</span>
+          <h3>Armás el pedido</h3>
+          <p>Sumás lo que quieras desde la carta, elegís la fecha y nos lo mandás por WhatsApp.</p>
+        </li>
+        <li>
+          <span class="steps__n" aria-hidden="true">二</span>
+          <h3>Lo diseñamos juntos</h3>
+          <p>Sabores, flores, paleta y frase. Si tenés una referencia, mandala. Confirmamos con una seña.</p>
+        </li>
+        <li>
+          <span class="steps__n" aria-hidden="true">三</span>
+          <h3>Retirás en el local</h3>
+          <p>Te esperamos en la vitrina el día acordado. Consultanos por envíos en zona norte.</p>
+        </li>
+      </ol>
+      <p class="encargos__foot"><span class="dot" aria-hidden="true"></span><span>Tortas por encargo: mínimo <strong data-lead>3</strong> días de anticipación. Mesas dulces y eventos: escribinos con tiempo.</span></p>
     </div>
-    <ol class="steps__list">
-      <li>
-        <span class="steps__n">i</span>
-        <h3>Armás el pedido</h3>
-        <p>Sumás productos desde la tienda, elegís la fecha y nos lo mandás por WhatsApp con un toque.</p>
-      </li>
-      <li>
-        <span class="steps__n">ii</span>
-        <h3>Lo diseñamos juntos</h3>
-        <p>Paleta, flores, frase, alergias. Si tenés una referencia, mandala. Confirmamos con una seña.</p>
-      </li>
-      <li>
-        <span class="steps__n">iii</span>
-        <h3>Retirás o te lo llevamos</h3>
-        <p>Retiro en nuestro taller de Escobar o envío a zona norte con costo según distancia.</p>
-      </li>
-    </ol>
-    <p class="steps__foot">Tortas de autor: mínimo <strong data-lead>3</strong> días de anticipación · Eventos y mesas dulces: consultá disponibilidad con tiempo.</p>
   </section>
 
-  <!-- WORKSHOPS -->
-  <section class="workshops" id="workshops">
-    <div class="workshops__intro">
-      <p class="eyebrow eyebrow--light">03 — Workshops</p>
-      <h2>Aprendé a hacer <em>flores</em> que se comen.</h2>
-      <p>Grupos chicos, todos los materiales incluidos y una torta terminada para llevarte. Para quien empieza y para quien ya vende.</p>
-      <svg class="workshops__emblem" aria-hidden="true"><use href="#emblem"/></svg>
-    </div>
-    <ul class="workshops__list" data-workshops></ul>
-  </section>
-
-  <!-- ATELIER -->
-  <section class="atelier" id="atelier">
-    <figure class="atelier__media">
-      <div class="atelier__photo" data-photo="assets/img/atelier.jpg">
-        <svg aria-hidden="true"><use href="#emblem"/></svg>
+  <!-- LA CASA -->
+  <section class="casa" id="casa">
+    <div class="wrap casa__inner">
+      <div class="casa__photos">
+        <figure class="casa__main"><img src="assets/img/equipo.webp" alt="El equipo de A Flor de Cake detrás del mostrador" width="1080" height="1350" loading="lazy"></figure>
+        <figure class="casa__side"><img src="assets/img/cafe.webp" alt="Café para llevar con la manga de A Flor de Cake, frente al local" width="1080" height="1350" loading="lazy"></figure>
       </div>
-    </figure>
-    <div class="atelier__text">
-      <p class="eyebrow">04 — Atelier</p>
-      <h2>Un taller chico,<br>en Escobar.</h2>
-      <p>A Flor de Cake nace de una idea simple: que una torta pueda tener la misma delicadeza que un ramo. Trabajamos con manteca, frutas de estación y flores comestibles de productores locales, y hacemos pocas tortas por semana para que cada una salga como tiene que salir.</p>
-      <dl class="atelier__facts">
-        <div><dt>Zona</dt><dd>Escobar, Maschwitz, Garín, Pilar y alrededores</dd></div>
-        <div><dt>Retiro</dt><dd>Con día y horario coordinado</dd></div>
-        <div><dt>Contacto</dt><dd><a href="#" data-wa="Hola! Quería hacer una consulta.">WhatsApp</a> · <a href="#" data-ig>Instagram</a></dd></div>
+      <div class="casa__text">
+        <header class="section-head section-head--dark">
+          <span class="tate" aria-hidden="true">店</span>
+          <div>
+            <p class="eyebrow"><span class="kanji-n">三</span> La casa</p>
+            <h2>Una pastelería<br>de barrio, con <em>flores</em>.</h2>
+          </div>
+        </header>
+        <p>Detrás del mostrador hay un equipo que empieza temprano para que la vitrina esté llena cuando abrimos. Hacemos todo acá: masas, cremas, merengues y cada flor que va arriba de una torta.</p>
+        <p>Vení a tomar un café con algo rico, o llevate una caja para compartir.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISITANOS -->
+  <section class="visita" id="visitanos">
+    <div class="wrap visita__inner">
+      <header class="section-head">
+        <span class="tate" aria-hidden="true">来店</span>
+        <div>
+          <p class="eyebrow"><span class="kanji-n">四</span> Visitanos</p>
+          <h2>Te esperamos<br>en Escobar.</h2>
+        </div>
+      </header>
+      <dl class="visita__facts">
+        <div><dt>Dirección</dt><dd data-address>Escobar, Buenos Aires</dd></div>
+        <div><dt>Horarios</dt><dd data-hours></dd></div>
+        <div><dt>Pedidos</dt><dd><a href="#" data-wa="Hola! Quería hacer un pedido.">WhatsApp</a></dd></div>
+        <div><dt>Seguinos</dt><dd><a href="#" data-ig>Instagram</a></dd></div>
       </dl>
+      <a href="#" class="btn btn--solid visita__map" data-maps target="_blank" rel="noopener">Cómo llegar</a>
     </div>
   </section>
 
 </main>
 
 <footer class="footer">
-  <img src="assets/img/logo.png" alt="A Flor de Cake — Pastelería Flowermade & Workshops" class="footer__logo" width="375" height="295" loading="lazy">
+  <img src="assets/img/logo-blanco.png" alt="A Flor de Cake" class="footer__logo" width="375" height="260" loading="lazy">
   <div class="footer__cols">
-    <p>Escobar · Buenos Aires</p>
+    <p class="footer__slogan">La pastelería de Escobar</p>
     <p><a href="#" data-wa="Hola!">WhatsApp</a> · <a href="#" data-ig>Instagram</a></p>
-    <p class="footer__small">© <span data-year></span> A Flor de Cake. Los precios pueden variar según diseño y temporada.</p>
+    <p class="footer__small">© <span data-year></span> A Flor de Cake · Escobar. Los precios pueden variar según temporada.</p>
   </div>
 </footer>
 
-<!-- Botón flotante de WhatsApp -->
 <a href="#" class="wa-float" data-wa="Hola! Quiero hacer un pedido." aria-label="Escribir por WhatsApp">
   <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3Zm0 23.7c-2 0-4-.6-5.7-1.6l-.4-.2-3.9 1 1-3.8-.3-.4A10.7 10.7 0 1 1 16 26.7Zm5.9-8c-.3-.2-1.9-1-2.2-1-.3-.2-.5-.2-.7.1l-1 1.3c-.2.2-.4.2-.7 0-.3-.1-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.6l.5-.6.3-.5v-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6 0-.9.4-.3.3-1.2 1.1-1.2 2.8 0 1.6 1.2 3.2 1.4 3.4.2.2 2.3 3.6 5.7 5 2.8 1.1 3.4.9 4 .8.6 0 1.9-.8 2.2-1.6.3-.8.3-1.4.2-1.6l-.6-.3Z"/></svg>
 </a>
 
-<!-- Pedido (bolsa) -->
+<!-- Pedido -->
 <div class="bag" data-bag hidden>
   <div class="bag__scrim" data-close-bag></div>
   <aside class="bag__panel" role="dialog" aria-modal="true" aria-labelledby="bag-title">
@@ -214,16 +225,16 @@
       <button type="button" class="bag__close" data-close-bag aria-label="Cerrar">×</button>
     </header>
     <ul class="bag__items" data-bag-items></ul>
-    <p class="bag__empty" data-bag-empty>Todavía no sumaste nada. Elegí algo de la tienda.</p>
+    <p class="bag__empty" data-bag-empty>Todavía no sumaste nada. Elegí algo de la carta.</p>
     <form class="bag__form" data-bag-form>
       <label>Nombre<input name="nombre" autocomplete="given-name" required></label>
-      <label>Fecha que lo necesitás<input type="date" name="fecha" required data-min-date></label>
+      <label>Para qué día<input type="date" name="fecha" required data-min-date></label>
       <fieldset class="bag__mode">
         <legend>Entrega</legend>
-        <label><input type="radio" name="entrega" value="Retiro en el taller" checked> Retiro</label>
-        <label><input type="radio" name="entrega" value="Envío"> Envío</label>
+        <label><input type="radio" name="entrega" value="Retiro en el local" checked> Retiro en el local</label>
+        <label><input type="radio" name="entrega" value="Envío (a consultar)"> Envío</label>
       </fieldset>
-      <label>Notas (diseño, frase, alergias)<textarea name="notas" rows="3"></textarea></label>
+      <label>Notas (sabores, frase, alergias)<textarea name="notas" rows="3"></textarea></label>
       <p class="bag__total">Total estimado <strong data-bag-total>—</strong></p>
       <button type="submit" class="btn btn--solid btn--block">Enviar pedido por WhatsApp</button>
       <p class="bag__fine">No se cobra nada acá. Te respondemos para confirmar disponibilidad y seña.</p>

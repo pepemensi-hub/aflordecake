@@ -77,14 +77,6 @@
     disponible: !no(pick(r, "disponible", "stock")),
     orden: Number(pick(r, "orden")) || 999
   });
-  const normWorkshop = (r) => ({
-    nombre: pick(r, "nombre", "workshop", "titulo"),
-    fecha: pick(r, "fecha", "cuando"),
-    descripcion: pick(r, "descripcion", "detalle"),
-    precio: toNumber(pick(r, "precio", "valor")),
-    cupos: pick(r, "cupos", "lugares"),
-    estado: (pick(r, "estado") || "abierto").toLowerCase()
-  });
 
   /* ---------------- estado ---------------- */
   let products = [];
@@ -102,18 +94,18 @@
 
   function cardHTML(p, i) {
     const tag = !p.disponible ? '<span class="card__tag card__tag--off">Sin stock</span>'
-      : p.destacado ? '<span class="card__tag">De estación</span>' : "";
+      : p.destacado ? '<span class="card__tag">Favorito</span>' : "";
     const media = p.foto
       ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
       : "";
     let actions;
     if (!p.disponible) {
-      actions = `<a class="btn btn--line" href="${waLink(`Hola! Me avisan cuando vuelva a estar disponible "${p.nombre}"?`)}" target="_blank" rel="noopener">Avisame</a>`;
+      actions = `<a class="link" href="${waLink(`Hola! Me avisan cuando vuelva a estar disponible "${p.nombre}"?`)}" target="_blank" rel="noopener">Avisame cuando vuelva</a>`;
     } else if (!p.precio) {
-      actions = `<a class="btn btn--solid" href="${waLink(`Hola! Quiero cotizar "${p.nombre}".`)}" target="_blank" rel="noopener">Cotizar</a>`;
+      actions = `<a class="btn btn--line" href="${waLink(`Hola! Quiero cotizar "${p.nombre}".`)}" target="_blank" rel="noopener">Cotizar por WhatsApp</a>`;
     } else {
-      actions = `<button type="button" class="btn btn--solid" data-add="${esc(p.id)}">Agregar</button>
-        <a class="btn btn--line" href="${waLink(`Hola! Quiero encargar "${p.nombre}" (${fmt(p.precio)}).`)}" target="_blank" rel="noopener" aria-label="Pedir ${esc(p.nombre)} por WhatsApp">Pedir</a>`;
+      actions = `<button type="button" class="btn btn--line" data-add="${esc(p.id)}">Agregar al pedido</button>
+        <a class="link" href="${waLink(`Hola! Quiero encargar "${p.nombre}" (${fmt(p.precio)}).`)}" target="_blank" rel="noopener" aria-label="Pedir ${esc(p.nombre)} por WhatsApp">Pedir ya</a>`;
     }
     return `<article class="card${p.disponible ? "" : " is-off"}" style="animation-delay:${Math.min(i, 8) * 70}ms">
       <div class="card__media">${tag}${emblem}${media}</div>
@@ -143,29 +135,6 @@
     const b = e.target.closest("[data-add]"); if (!b) return;
     addToBag(b.dataset.add);
   });
-
-  /* ---------------- workshops ---------------- */
-  function renderWorkshops(list) {
-    $("[data-workshops]").innerHTML = list.filter((w) => w.nombre).map((w) => {
-      const closed = /cerrad|complet|agotad/.test(w.estado);
-      const wait = /espera/.test(w.estado);
-      const label = closed ? "Lista de espera" : wait ? "Anotarme" : "Reservar lugar";
-      const msg = closed || wait
-        ? `Hola! Quiero anotarme en la lista de espera del workshop "${w.nombre}".`
-        : `Hola! Quiero reservar un lugar en el workshop "${w.nombre}" (${w.fecha}).`;
-      return `<li class="ws reveal">
-        <span class="ws__date">${esc(w.fecha)}</span>
-        <h3 class="ws__title">${esc(w.nombre)}</h3>
-        <p class="ws__desc">${esc(w.descripcion)}</p>
-        <div class="ws__side">
-          ${w.precio ? `<span class="ws__price">${fmt(w.precio)}</span>` : ""}
-          ${w.cupos && !closed ? `<span class="ws__seats">${esc(w.cupos)} lugares</span>` : closed ? '<span class="ws__seats">Completo</span>' : ""}
-          <a class="btn" href="${waLink(msg)}" target="_blank" rel="noopener">${label}</a>
-        </div>
-      </li>`;
-    }).join("");
-    observeReveal();
-  }
 
   /* ---------------- pedido ---------------- */
   const saveBag = () => { localStorage.setItem(BAG_KEY, JSON.stringify(bag)); renderBag(); };
@@ -244,12 +213,10 @@
   const minDate = new Date(Date.now() + CFG.leadDays * 864e5);
   $("[data-min-date]").min = minDate.toISOString().slice(0, 10);
 
-  /* Fotos locales opcionales (hero, atelier): se muestran sólo si existen */
-  $$("[data-photo]").forEach((box) => {
-    const img = new Image();
-    img.onload = () => { img.alt = ""; box.append(img); box.querySelector("svg")?.remove(); };
-    img.src = box.dataset.photo;
-  });
+  $("[data-address]").textContent = CFG.direccion;
+  if (CFG.horarios) $("[data-hours]").textContent = CFG.horarios;
+  else $("[data-hours]").parentElement.remove();
+  $$("[data-maps]").forEach((a) => { a.href = CFG.mapsUrl; });
 
   const nav = $(".nav");
   addEventListener("scroll", () => nav.classList.toggle("is-scrolled", scrollY > 8), { passive: true });
@@ -258,33 +225,33 @@
     ? new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" })
     : null;
   function observeReveal() { $$(".reveal:not(.is-in)").forEach((el) => (io ? io.observe(el) : el.classList.add("is-in"))); }
-  $$(".section-head, .steps__list li, .atelier__text, .atelier__media, .workshops__intro").forEach((el) => el.classList.add("reveal"));
+  $$(".section-head, .steps li, .casa__photos, .casa__text > p, .pause__text, .visita__facts").forEach((el) => el.classList.add("reveal"));
   observeReveal();
 
   /* ---------------- carga de datos ---------------- */
   async function init() {
     renderBag();
-    let rawP = window.AFDC_SAMPLE.productos, rawW = window.AFDC_SAMPLE.workshops;
+    let rawP = window.AFDC_SAMPLE;
     const status = $("[data-status]");
     if (CFG.sheetId) {
       try {
-        const [p, w] = await Promise.allSettled([loadSheet(CFG.sheets.productos), loadSheet(CFG.sheets.workshops)]);
-        if (p.status === "fulfilled" && p.value.length) rawP = p.value; else throw p.reason || new Error("Planilla vacía");
-        rawW = w.status === "fulfilled" ? w.value : [];
+        const rows = await loadSheet(CFG.sheetTab);
+        if (!rows.length) throw new Error("Planilla vacía");
+        rawP = rows;
       } catch (err) {
         console.warn("No se pudo leer la planilla:", err);
+        rawP = [];
         status.hidden = false;
-        status.innerHTML = `No pudimos cargar el catálogo actualizado. <a href="${waLink("Hola! Me pasan el catálogo?")}" target="_blank" rel="noopener">Pedilo por WhatsApp</a>.`;
+        status.innerHTML = `No pudimos cargar la carta actualizada. <a href="${waLink("Hola! Me pasan la carta?")}" target="_blank" rel="noopener">Pedila por WhatsApp</a>.`;
       }
     }
-    products = rawP.map((r, i) => (r.id ? r : normProduct(Object.fromEntries(Object.entries(r).map(([k, v]) => [keyOf(k), v])), i)))
+    products = rawP.map((r, i) => normProduct(Object.fromEntries(Object.entries(r).map(([k, v]) => [keyOf(k), v])), i))
       .filter((p) => p.nombre)
       .sort((a, b) => (b.disponible - a.disponible) || (b.destacado - a.destacado) || (a.orden - b.orden));
     // limpia del pedido productos que ya no existen y actualiza precios
     bag = bag.filter((l) => products.some((p) => p.id === l.id)).map((l) => ({ ...l, precio: products.find((p) => p.id === l.id).precio }));
     saveBag();
     renderFilters(); renderGrid();
-    renderWorkshops(rawW.map((r) => normWorkshop(Object.fromEntries(Object.entries(r).map(([k, v]) => [keyOf(k), v])))));
   }
   init();
 })();
