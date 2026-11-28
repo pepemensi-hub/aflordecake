@@ -250,7 +250,7 @@
         </symbol></defs>
         <path class="sleigh__route"/><path class="sleigh__trail"/>
         <g class="sleigh__marks"></g>
-        <g class="sleigh__ride"><use href="#sleigh-ico" width="30" height="20" x="-15" y="-14"/></g>
+        <g class="sleigh__ride"><use href="#sleigh-ico" width="46" height="30" x="-23" y="-21"/></g>
       </svg>
       <span class="sleigh__end sleigh__end--from">Polo Norte</span>
       <span class="sleigh__end sleigh__end--to">Escobar</span>
@@ -313,6 +313,84 @@
     layout();
   }
 
+  /* ---------------- Trineo grande: cruza cada sección con algo distinto en el trineo ---------------- */
+  function flybys() {
+    // lo que lleva Papá Noel en cada parada (dibujado alrededor de 0,0, ~20px)
+    const cargo = {
+      hero: '<path d="M0-11l3 7 7.5.6-5.7 4.9 1.8 7.4L0 5 -6.4 8.9l1.8-7.4-5.7-4.9 7.5-.6z" fill="#f2d27a"/>',
+      intro: '<rect x="-9" y="-6" width="18" height="15" rx="1.5" fill="var(--red)"/><rect x="-1.6" y="-6" width="3.2" height="15" fill="#fff"/><path d="M0-6c-3-6-9-5-7-1 1 2 5 1 7 1 2 0 6 1 7-1 2-4-4-5-7 1z" fill="none" stroke="#fff" stroke-width="1.6"/>',
+      navidad: '<rect x="-10" y="-7" width="20" height="14" rx="1.5" fill="#fff" stroke="var(--red)" stroke-width="1.4"/><path d="M-10-7L0 1l10-8" fill="none" stroke="var(--red)" stroke-width="1.4"/><circle cx="0" cy="1" r="2.2" fill="var(--red)"/>',
+      carta: '<rect x="-10" y="0" width="20" height="8" rx="1" fill="#f6e3c8"/><rect x="-7" y="-7" width="14" height="7" rx="1" fill="#fff"/><path d="M-10 3h20M-7-4h14" stroke="var(--red)" stroke-width="1.2"/><path d="M0-7v-5" stroke="#fff" stroke-width="1.4"/><circle cx="0" cy="-13" r="1.6" fill="#f2b23a"/>',
+      cafeteria: '<path d="M-8-5h13v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z" fill="#fff"/><path d="M5-2h2.5a2.6 2.6 0 0 1 0 5.2H5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M-4-8c-2-3 2-4 0-7M1-8c-2-3 2-4 0-7" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".8"/>',
+      encargos: '<rect x="-9" y="-4" width="18" height="13" rx="1" fill="var(--sage)"/><rect x="-10.5" y="-8" width="21" height="5" rx="1" fill="var(--sage)"/><path d="M0-8v17M-10.5-5.5h21" stroke="var(--red)" stroke-width="2.4"/><path d="M0-8c-4-6-9-3-5 0M0-8c4-6 9-3 5 0" fill="none" stroke="var(--red)" stroke-width="1.6"/>',
+      casa: '<g fill="#fff">' + [0, 72, 144, 216, 288].map((a) => `<ellipse cx="0" cy="-6" rx="3.6" ry="6" transform="rotate(${a})"/>`).join("") + '</g><circle r="3" fill="#f2d27a"/>',
+      resenas: '<path d="M0-11l3 7 7.5.6-5.7 4.9 1.8 7.4L0 5 -6.4 8.9l1.8-7.4-5.7-4.9 7.5-.6z" fill="#fbbc05"/>',
+      visitanos: '<path d="M0 11S-8 2-8-3a8 8 0 0 1 16 0c0 5-8 14-8 14z" fill="var(--red)"/><circle cx="0" cy="-3" r="3" fill="#fff"/>'
+    };
+    const reindeer = (x, y, lead) => `
+      <g transform="translate(${x} ${y})">
+        <ellipse cx="0" cy="0" rx="15" ry="6.8"/>
+        <path d="M9-3 17-14l5 2-6 13z"/>
+        <ellipse cx="22.5" cy="-14" rx="6.2" ry="3.6" transform="rotate(-12 22.5 -14)"/>
+        <path d="M17-17l-4-3" class="fb__line"/>
+        <path d="M19-17l-3-9m1.2 3.6-4.6-2.2M23-17l1.4-9m-.6 3.4 3.6-2.8" class="fb__antler"/>
+        <path d="M10 3l9 6 4-.5M7 5l6 9M-11 3l-10 5-3-1.5M-8 5l-8 9.5M-15-2l-4-3" class="fb__leg"/>
+        ${lead ? '<circle cx="28.6" cy="-15" r="2.3" fill="var(--red)" class="fb__nose"/>' : ""}
+      </g>`;
+    const sleighSVG = (item) => `
+      <svg viewBox="-46 -46 296 76" aria-hidden="true">
+        <path d="M14-9C55-12 80-2 112-3M118-3c22-3 40-9 54-10" class="fb__rein"/>
+        ${reindeer(112, 0, false)}${reindeer(178, -9, true)}
+        <path d="M-40 16H22c9 0 13-5 13-11" class="fb__runner"/>
+        <path d="M-26 16v-7M10 16v-7" class="fb__runner"/>
+        <g transform="translate(-20 -16)">${item}</g>
+        <ellipse cx="4" cy="-9" rx="9" ry="9.5" fill="var(--red)"/>
+        <circle cx="7" cy="-22" r="4.6" fill="#f3d3bd"/>
+        <path d="M2-24c1-6 9-8 14-3l4 6" fill="var(--red)"/><circle cx="20.5" cy="-20" r="2.2" fill="#fff"/>
+        <path d="M1.5-25.5h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M3-20c1 6 4 9 7 8 2-1 4-4 4-8" fill="#fff"/>
+        <path d="M-41-13c5-2 10 2 10 8V10h50c7 0 11-6 13-15H20l-4 6h-37v-5c0-9-8-14-20-9z" fill="var(--red)"/>
+        <path d="M-31 10h50" stroke="#f2d27a" stroke-width="1.4"/>
+      </svg>`;
+    const sections = $$("main > section, body > section").filter((s) => !s.closest("footer"));
+    const items = [];
+    sections.forEach((sec, i) => {
+      const key = sec.id || (sec.classList.contains("hero") ? "hero" : "");
+      const fb = document.createElement("div");
+      fb.className = "flyby" + (i % 2 ? " flyby--rtl" : "");
+      fb.innerHTML = `<div class="flyby__ride">${sleighSVG(cargo[key] || cargo.encargos)}</div>`;
+      // color según el fondo de la sección
+      const bg = getComputedStyle(sec).backgroundColor.match(/[\d.]+/g) || [255, 255, 255, 0];
+      const lum = (0.299 * bg[0] + 0.587 * bg[1] + 0.114 * bg[2]) / 255;
+      if (sec.classList.contains("hero") || (bg[3] !== "0" && lum < 0.5)) fb.classList.add("flyby--light");
+      if (getComputedStyle(sec).position === "static") sec.style.position = "relative";
+      sec.prepend(fb);
+      items.push({ sec, fb, ride: fb.firstElementChild, rtl: i % 2 === 1, on: false });
+    });
+    const io = "IntersectionObserver" in window && new IntersectionObserver((es) => es.forEach((e) => {
+      const it = items.find((x) => x.sec === e.target); if (it) it.on = e.isIntersecting; req();
+    }));
+    items.forEach((it) => (io ? io.observe(it.sec) : (it.on = true)));
+    function frame() {
+      const vh = innerHeight;
+      items.forEach((it) => {
+        if (!it.on) return;
+        const r = it.sec.getBoundingClientRect();
+        const p = Math.min(1, Math.max(0, (vh - r.top) / (vh + Math.min(r.height, vh * 1.2))));
+        const w = it.fb.clientWidth, sw = it.ride.offsetWidth;
+        const x = -sw + p * (w + sw);
+        const y = -Math.sin(p * Math.PI) * 34 + Math.sin(p * Math.PI * 4) * 6;
+        const tilt = Math.cos(p * Math.PI) * -7;
+        it.ride.style.transform = `translate3d(${(it.rtl ? w - sw - x : x).toFixed(1)}px, ${y.toFixed(1)}px, 0) rotate(${(it.rtl ? -tilt : tilt).toFixed(2)}deg)`;
+      });
+    }
+    let raf = 0;
+    const req = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; frame(); }); };
+    addEventListener("scroll", req, { passive: true });
+    addEventListener("resize", req);
+    setTimeout(frame, 60);
+  }
+
   /* ---------------- Navidad ---------------- */
   (function navidad() {
     const xmas = $("[data-xmas]");
@@ -322,6 +400,7 @@
     const title = $(".hero__title");
     if (title) title.innerHTML = '<span class="sr-only">A Flor de Cake: </span>Temporada<br><em>navideña</em>.';
     sleighMap();
+    flybys();
     $("[data-xmas-year]").textContent = new Date().getFullYear();
 
     // carta a Papá Noel → WhatsApp
