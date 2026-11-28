@@ -901,3 +901,19 @@ figure { margin: 0; }
   .ig-float { width: 46px; height: 46px; right: 19px; bottom: 78px; }
   .ig-float svg { width: 24px; height: 24px; }
 }
+
+/* Tienda: dos columnas en celular */
+@media (max-width: 700px) {
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 14px; }
+  .card__body { padding-top: 12px; gap: 4px; }
+  .card__cat { font-size: 9.5px; letter-spacing: .14em; }
+  .card__title { font-size: 16px; line-height: 1.25; }
+  .card__desc { font-size: 12.5px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .card__meta { flex-direction: column; align-items: flex-start; gap: 2px; padding-top: 8px; }
+  .card__price { font-size: 15px; }
+  .card__portions { font-size: 12px; }
+  .card__actions { flex-direction: column; align-items: stretch; gap: 8px; margin-top: 10px; }
+  .card__actions .btn { padding: 9px 10px; font-size: 11px; text-align: center; justify-content: center; }
+  .card__actions a:not(.btn) { font-size: 12px; align-self: center; }
+  .card__tag { top: 8px; left: 8px; font-size: 9px; padding: 4px 8px; }
+}
