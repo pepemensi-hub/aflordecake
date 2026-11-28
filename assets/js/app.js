@@ -352,7 +352,7 @@
         <path d="M-41-13c5-2 10 2 10 8V10h50c7 0 11-6 13-15H20l-4 6h-37v-5c0-9-8-14-20-9z" fill="var(--red)"/>
         <path d="M-31 10h50" stroke="#f2d27a" stroke-width="1.4"/>
       </svg>`;
-    const sections = $$("main > section, body > section").filter((s) => !s.closest("footer"));
+    const sections = $$("main > section, body > section").filter((s) => !s.closest("footer") && !s.classList.contains("hero"));
     const items = [];
     sections.forEach((sec, i) => {
       const key = sec.id || (sec.classList.contains("hero") ? "hero" : "");
@@ -407,7 +407,45 @@
     const ideas = $("[data-letter-ideas]");
     ideas.innerHTML = (CFG.navidadIdeas || []).map((t, i) =>
       `<label class="chip"><input type="checkbox" name="idea" value="${esc(t)}"><span>${esc(t)}</span></label>`).join("");
-    $("[data-letter]").addEventListener("submit", (e) => {
+    // escenario: la carta se dobla, entra al sobre, se cierra con lacre y sale volando
+    const form = $("[data-letter]");
+    const stage = document.createElement("div");
+    stage.className = "letter-stage";
+    form.parentNode.insertBefore(stage, form);
+    stage.appendChild(form);
+    stage.insertAdjacentHTML("beforeend", `
+      <div class="env" aria-hidden="true">
+        <div class="env__back"></div>
+        <div class="env__paper"><em>Querido Papá Noel:</em></div>
+        <div class="env__front"><span class="env__to">Para: <strong>Papá Noel</strong><br>Polo Norte</span></div>
+        <div class="env__flap"></div>
+        <span class="env__seal"><img src="assets/img/emblema-blanco.png" alt=""></span>
+      </div>
+      <div class="letter-done" role="status" aria-live="polite" hidden>
+        <p class="letter-done__title">¡Carta en camino!</p>
+        <p>Papá Noel ya la tiene. Seguimos por WhatsApp para coordinar tu pedido.</p>
+        <a class="btn btn--red" data-letter-link target="_blank" rel="noopener">Abrir WhatsApp</a>
+        <button type="button" class="letter-done__again" data-letter-again>Escribir otra carta</button>
+      </div>`);
+    const done = $(".letter-done", stage);
+    $("[data-letter-again]", stage).addEventListener("click", () => {
+      stage.classList.remove("is-sending", "is-sent");
+      done.hidden = true;
+      form.reset();
+      form.querySelector("textarea").focus();
+    });
+    const sendLetter = (url) => {
+      $("[data-letter-link]", stage).href = url;
+      const finish = () => { stage.classList.add("is-sent"); done.hidden = false; };
+      if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        window.open(url, "_blank", "noopener"); finish(); return;
+      }
+      stage.classList.add("is-sending");
+      setTimeout(() => { const w = window.open(url, "_blank"); if (w) w.opener = null; }, 2500);
+      setTimeout(finish, 3000);
+    };
+
+    form.addEventListener("submit", (e) => {
       e.preventDefault();
       const f = new FormData(e.target);
       const wish = f.getAll("idea");
@@ -420,7 +458,7 @@
         `\nFirma: ${f.get("firma")}`,
         "\n(Carta enviada desde la web de A Flor de Cake)"
       ].filter(Boolean).join("\n");
-      window.open(waLink(text), "_blank", "noopener");
+      sendLetter(waLink(text));
     });
 
     // nieve en el hero
