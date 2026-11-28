@@ -52,7 +52,11 @@ Mientras no estén, se usa Arvo como respaldo. Los kanji usan Noto Serif JP (só
 
 ## Publicar
 
-Es un sitio estático: se publica tal cual en GitHub Pages, Netlify o Vercel.
+Es un sitio estático publicado en GitHub Pages desde la rama `main`: https://pepemensi-hub.github.io/aflordecake/
+
+Si se usa un dominio propio, reemplazar `https://pepemensi-hub.github.io/aflordecake/` en `index.html` (canonical, Open Graph y datos estructurados), `robots.txt` y `sitemap.xml`.
+
+SEO: título y descripción locales, datos estructurados de negocio local (Bakery + cafetería con dirección y horarios), imagen para compartir `assets/img/og.jpg`, `sitemap.xml` y `robots.txt`. Después de publicar, conviene dar de alta el sitio en Google Search Console y cargar la URL en el perfil de Google del local.
 
 ## Reseñas de Google
 

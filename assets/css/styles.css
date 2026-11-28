@@ -866,3 +866,8 @@ figure { margin: 0; }
 .letter-done p { margin: 0; color: var(--ink-soft); }
 .letter-done__again { background: none; border: 0; padding: 4px; font: inherit; font-size: 14px; color: var(--ai); text-decoration: underline; text-underline-offset: 4px; cursor: pointer; }
 .is-sent .letter { visibility: hidden; }
+
+/* Mobile: reloj y cómo llegar 30% más chicos */
+@media (max-width: 900px) {
+  .hero__aside { zoom: .595; width: 100%; max-width: 395px; }
+}

@@ -3,13 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>A Flor de Cake: La pastelería de Escobar</title>
-  <meta name="description" content="Pastelería de autor en Escobar: tartas, tortas, macarons y panadería hechas todos los días. Tortas por encargo y pedidos por WhatsApp.">
+  <title>A Flor de Cake · Pastelería y café en Belén de Escobar</title>
+  <meta name="description" content="Pastelería de autor en Belén de Escobar: tortas, tartas, macarons, panadería y café. Tortas por encargo y pedidos por WhatsApp. Lunes a sábado de 8 a 20 h.">
+  <link rel="canonical" href="https://pepemensi-hub.github.io/aflordecake/">
+  <meta name="robots" content="index, follow, max-image-preview:large">
   <meta name="theme-color" content="#03447c">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="geo.region" content="AR-B">
+  <meta name="geo.placename" content="Belén de Escobar">
   <link rel="icon" href="assets/img/emblema.png" type="image/png">
-  <meta property="og:title" content="A Flor de Cake: La pastelería de Escobar">
-  <meta property="og:description" content="Vitrina, café y tortas por encargo. Pedidos por WhatsApp.">
-  <meta property="og:image" content="assets/img/vitrina.webp">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:site_name" content="A Flor de Cake">
+  <meta property="og:title" content="A Flor de Cake · Pastelería y café en Belén de Escobar">
+  <meta property="og:description" content="Tortas, tartas, macarons y café. Tortas por encargo y pedidos por WhatsApp.">
+  <meta property="og:url" content="https://pepemensi-hub.github.io/aflordecake/">
+  <meta property="og:image" content="https://pepemensi-hub.github.io/aflordecake/assets/img/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Vitrina de A Flor de Cake con tortas, tartas y macarons decorados con flores">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="A Flor de Cake · Pastelería y café en Belén de Escobar">
+  <meta name="twitter:description" content="Tortas, tartas, macarons y café. Pedidos por WhatsApp.">
+  <meta name="twitter:image" content="https://pepemensi-hub.github.io/aflordecake/assets/img/og.jpg">
+
+  <link rel="preload" as="image" href="assets/img/vitrina.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Arvo: respaldo de Alexandria FLF -->
@@ -18,11 +38,51 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "Bakery",
-    "name": "A Flor de Cake",
-    "description": "Pastelería de autor y café",
-    "address": { "@type": "PostalAddress", "addressLocality": "Escobar", "addressRegion": "Buenos Aires", "addressCountry": "AR" },
-    "image": "assets/img/vitrina.webp"
+    "@graph": [
+      {
+        "@type": ["Bakery", "CafeOrCoffeeShop"],
+        "@id": "https://pepemensi-hub.github.io/aflordecake/#negocio",
+        "name": "A Flor de Cake",
+        "slogan": "La pastelería de Escobar",
+        "description": "Pastelería de autor y cafetería en Belén de Escobar: tortas, tartas, macarons, panadería y café. Tortas por encargo.",
+        "url": "https://pepemensi-hub.github.io/aflordecake/",
+        "logo": "https://pepemensi-hub.github.io/aflordecake/assets/img/emblema.png",
+        "image": [
+          "https://pepemensi-hub.github.io/aflordecake/assets/img/og.jpg",
+          "https://pepemensi-hub.github.io/aflordecake/assets/img/vitrina.webp",
+          "https://pepemensi-hub.github.io/aflordecake/assets/img/equipo.webp"
+        ],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Cesar Díaz 756, Local 2 (dentro de Buena Letra Libros)",
+          "addressLocality": "Belén de Escobar",
+          "addressRegion": "Buenos Aires",
+          "postalCode": "B1625",
+          "addressCountry": "AR"
+        },
+        "hasMap": "https://www.google.com/maps/search/?api=1&query=a+Flor+de+Cake&query_place_id=ChIJhwp8XgRhu5URdJziijlYq40",
+        "openingHoursSpecification": [{
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+          "opens": "08:00",
+          "closes": "20:00"
+        }],
+        "servesCuisine": ["Pastelería", "Panadería", "Café", "Brunch"],
+        "priceRange": "$$",
+        "currenciesAccepted": "ARS",
+        "areaServed": ["Belén de Escobar", "Partido de Escobar"],
+        "sameAs": ["https://www.instagram.com/aflordecake/"],
+        "potentialAction": { "@type": "OrderAction", "target": "https://pepemensi-hub.github.io/aflordecake/#carta" }
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://pepemensi-hub.github.io/aflordecake/#web",
+        "url": "https://pepemensi-hub.github.io/aflordecake/",
+        "name": "A Flor de Cake",
+        "inLanguage": "es-AR",
+        "publisher": { "@id": "https://pepemensi-hub.github.io/aflordecake/#negocio" }
+      }
+    ]
   }
   </script>
 </head>
@@ -86,7 +146,7 @@
     <div class="hero__content">
       <div class="hero__text">
         <p class="eyebrow" data-hero-eyebrow>A Flor de Cake</p>
-        <h1 class="hero__title"><span class="sr-only">A Flor de Cake: </span>La pastelería<br>de <em>Escobar</em>.</h1>
+        <h1 class="hero__title"><span class="sr-only">A Flor de Cake, pastelería y café en Belén de Escobar: </span>La pastelería<br>de <em>Escobar</em>.</h1>
       </div>
 
       <div class="hero__aside">
