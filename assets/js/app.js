@@ -399,7 +399,6 @@
     $("[data-hero-eyebrow]").textContent = "Navidad en A Flor de Cake";
     const title = $(".hero__title");
     if (title) title.innerHTML = '<span class="sr-only">A Flor de Cake: </span>Temporada<br><em>navideña</em>.';
-    sleighMap();
     flybys();
     $("[data-xmas-year]").textContent = new Date().getFullYear();
 
