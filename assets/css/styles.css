@@ -731,3 +731,43 @@ figure { margin: 0; }
 
 /* Reloj y cómo llegar: 15% más chicos, sin sello */
 .hero__aside { zoom: .85; }
+
+/* =========================================================
+   Mapa del trineo (modo navideño): Polo Norte → Escobar
+   ========================================================= */
+.sleigh { position: fixed; z-index: 35; left: 0; right: 0; height: 26px; pointer-events: none;
+  background: rgba(2, 47, 87, .82); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  box-shadow: inset 0 -1px 0 rgba(255, 253, 248, .08); }
+.sleigh__svg { position: absolute; inset: 0; overflow: visible; }
+.sleigh__route { fill: none; stroke: rgba(202, 209, 155, .55); stroke-width: 1.4; stroke-dasharray: 2 5; stroke-linecap: round; }
+.sleigh__trail { fill: none; stroke: var(--red); stroke-width: 2; stroke-linecap: round; filter: drop-shadow(0 0 3px rgba(184, 32, 46, .5)); }
+.sleigh__marks circle { fill: var(--ai-deep); stroke: rgba(202, 209, 155, .8); stroke-width: 1.2; transition: fill .3s; }
+.sleigh__marks circle.is-past { fill: var(--red); stroke: #fff; }
+.sleigh__ride { color: #fff; transition: transform .12s linear; }
+.sleigh__body { fill: var(--red); }
+.sleigh__gift { fill: var(--sage); }
+.sleigh__end { display: none; }
+.sleigh__stops { list-style: none; margin: 0; padding: 0; }
+.sleigh__stops a { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; pointer-events: auto; }
+.sleigh__stops span { position: absolute; left: 50%; top: 22px; transform: translateX(-50%); white-space: nowrap;
+  padding: 4px 9px; border-radius: 999px; background: var(--paper); color: var(--ai); font-size: 11px; letter-spacing: .04em;
+  box-shadow: 0 6px 16px -8px rgba(2, 47, 87, .5); opacity: 0; transition: opacity .2s; pointer-events: none; }
+.sleigh__stops a:hover span, .sleigh__stops a:focus-visible span { opacity: 1; }
+
+/* En pantallas anchas: mapa vertical a la izquierda, con origen y destino */
+.sleigh--v { left: max(16px, calc((100vw - 1200px) / 2 - 76px)); right: auto; top: 128px; bottom: 56px; height: auto; width: 40px;
+  border-radius: 999px; background: rgba(255, 253, 248, .86); box-shadow: 0 10px 30px -14px rgba(2, 47, 87, .45), inset 0 0 0 1px var(--line); }
+.sleigh--v .sleigh__route { stroke: rgba(3, 68, 124, .4); }
+.sleigh--v .sleigh__marks circle { fill: var(--paper); stroke: var(--ai); }
+.sleigh--v .sleigh__marks circle.is-past { fill: var(--red); stroke: var(--red); }
+.sleigh--v .sleigh__ride { color: var(--ai); }
+.sleigh--v .sleigh__end { display: block; position: absolute; left: 50%; transform: translateX(-50%); white-space: nowrap;
+  font-size: 9.5px; letter-spacing: .2em; text-transform: uppercase; font-weight: 700; color: var(--ai);
+  padding: 4px 9px; border-radius: 999px; background: var(--paper); box-shadow: inset 0 0 0 1px var(--line); }
+.sleigh--v .sleigh__end--from { top: -30px; }
+.sleigh--v .sleigh__end--from::before { content: "✶ "; color: var(--red); }
+.sleigh--v .sleigh__end--to { bottom: -30px; background: var(--red); color: #fff; box-shadow: none; }
+.sleigh--v .sleigh__stops span { left: 26px; top: 50%; transform: translateY(-50%); }
+.sleigh--v .sleigh__stops a.is-here span { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .sleigh__ride { transition: none; } }
+@media print { .sleigh { display: none; } }

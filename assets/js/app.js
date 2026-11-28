@@ -231,12 +231,97 @@
   $$(".section-head, .steps li, .casa__photos, .casa__text > p, .pause__text, .visita__facts, .score, .feats li, .menu__col, .mapa").forEach((el) => el.classList.add("reveal"));
   observeReveal();
 
+  /* ---------------- Mapa del trineo: del Polo Norte a Escobar, al ritmo del scroll ---------------- */
+  function sleighMap() {
+    const stops = [["navidad", "Carta a Papá Noel"], ["carta", "Tienda"], ["cafeteria", "Cafetería"], ["encargos", "Encargos"], ["casa", "La casa"], ["resenas", "Reseñas"], ["visitanos", "Escobar"]]
+      .map(([id, label]) => ({ el: document.getElementById(id), id, label })).filter((s) => s.el);
+    if (!stops.length) return;
+    const NS = "http://www.w3.org/2000/svg";
+    const root = document.createElement("nav");
+    root.className = "sleigh";
+    root.setAttribute("aria-label", "Recorrido del trineo");
+    root.innerHTML = `
+      <svg class="sleigh__svg" aria-hidden="true">
+        <defs><symbol id="sleigh-ico" viewBox="0 0 34 22">
+          <path d="M1 18h23c4 0 6-2 7-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M7 18v-3.5M19 18v-3.5" stroke="currentColor" stroke-width="1.6"/>
+          <path class="sleigh__body" d="M2 5c2.6 0 4 1.8 4 4.4V15h16.5l3.6-7h-6.6l-2.2 3.2H10.4V7.6C10.4 4.8 8 3 5.2 3 3.8 3 2.6 3.6 2 5z"/>
+          <circle class="sleigh__gift" cx="16" cy="6" r="3.4"/>
+        </symbol></defs>
+        <path class="sleigh__route"/><path class="sleigh__trail"/>
+        <g class="sleigh__marks"></g>
+        <g class="sleigh__ride"><use href="#sleigh-ico" width="30" height="20" x="-15" y="-14"/></g>
+      </svg>
+      <span class="sleigh__end sleigh__end--from">Polo Norte</span>
+      <span class="sleigh__end sleigh__end--to">Escobar</span>
+      <ol class="sleigh__stops"></ol>`;
+    document.body.appendChild(root);
+    const svg = root.querySelector("svg"), route = root.querySelector(".sleigh__route"), trail = root.querySelector(".sleigh__trail");
+    const marks = root.querySelector(".sleigh__marks"), ride = root.querySelector(".sleigh__ride"), list = root.querySelector(".sleigh__stops");
+    list.innerHTML = stops.map((s) => `<li><a href="#${s.id}"><span>${esc(s.label)}</span></a></li>`).join("");
+    const links = $$("a", list);
+    const nav = $(".nav");
+    const vertical = matchMedia("(min-width: 1360px)");
+    let len = 0, at = [];
+
+    function layout() {
+      const v = vertical.matches;
+      root.classList.toggle("sleigh--v", v);
+      root.style.top = v ? "" : (nav ? nav.offsetHeight : 68) + "px";
+      const w = root.clientWidth, h = root.clientHeight;
+      svg.setAttribute("width", w); svg.setAttribute("height", h);
+      svg.setAttribute("viewBox", `0 0 ${w} ${h}`);
+      // camino ondulado, como una ruta dibujada a mano
+      const pad = v ? 16 : 18, span = (v ? h : w) - pad * 2, amp = v ? 7 : 3.5, mid = (v ? w : h) / 2 + (v ? 0 : 2);
+      let d = "";
+      for (let i = 0; i <= 120; i++) {
+        const t = i / 120, a = pad + t * span, b = mid + Math.sin(t * Math.PI * 6) * amp;
+        d += (i ? "L" : "M") + (v ? `${b.toFixed(1)},${a.toFixed(1)}` : `${a.toFixed(1)},${b.toFixed(1)}`);
+      }
+      route.setAttribute("d", d); trail.setAttribute("d", d);
+      len = route.getTotalLength();
+      const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      at = stops.map((s) => Math.min(1, Math.max(0, (s.el.getBoundingClientRect().top + scrollY - 80) / max)));
+      marks.innerHTML = "";
+      at.forEach((p, i) => {
+        const pt = route.getPointAtLength(p * len);
+        const c = document.createElementNS(NS, "circle");
+        c.setAttribute("cx", pt.x); c.setAttribute("cy", pt.y); c.setAttribute("r", i === at.length - 1 ? 4.5 : 3);
+        marks.appendChild(c);
+        Object.assign(links[i].style, { left: pt.x + "px", top: pt.y + "px" });
+      });
+      update();
+    }
+    function update() {
+      if (!len) return;
+      const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+      const p = Math.min(1, Math.max(0, scrollY / max));
+      const pt = route.getPointAtLength(p * len), ahead = route.getPointAtLength(Math.min(len, p * len + 4));
+      const tilt = vertical.matches ? (ahead.x - pt.x) * 6 : Math.atan2(ahead.y - pt.y, ahead.x - pt.x) * 57.3;
+      ride.setAttribute("transform", `translate(${pt.x.toFixed(1)},${pt.y.toFixed(1)}) rotate(${tilt.toFixed(1)})`);
+      trail.style.strokeDasharray = `${(p * len).toFixed(1)} ${len.toFixed(1)}`;
+      let cur = -1;
+      at.forEach((s, i) => { if (p >= s - 0.002) cur = i; });
+      marks.querySelectorAll("circle").forEach((c, i) => c.classList.toggle("is-past", i <= cur));
+      links.forEach((a, i) => a.classList.toggle("is-here", i === cur));
+    }
+    let raf = 0;
+    addEventListener("scroll", () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; update(); }); }, { passive: true });
+    addEventListener("resize", layout);
+    vertical.addEventListener?.("change", layout);
+    if ("ResizeObserver" in window) new ResizeObserver(() => layout()).observe(document.body);
+    layout();
+  }
+
   /* ---------------- Navidad ---------------- */
   (function navidad() {
     const xmas = $("[data-xmas]");
     if (!CFG.navidad) { xmas?.remove(); return; }
     document.body.classList.add("navidad");
     $("[data-hero-eyebrow]").textContent = "Navidad en A Flor de Cake";
+    const title = $(".hero__title");
+    if (title) title.innerHTML = '<span class="sr-only">A Flor de Cake: </span>Temporada<br><em>navideña</em>.';
+    sleighMap();
     $("[data-xmas-year]").textContent = new Date().getFullYear();
 
     // carta a Papá Noel → WhatsApp
@@ -477,7 +562,7 @@
         console.warn("No se pudo leer la planilla:", err);
         rawP = [];
         status.hidden = false;
-        status.innerHTML = `No pudimos cargar la carta actualizada. <a href="${waLink("Hola! Me pasan la carta?")}" target="_blank" rel="noopener">Pedila por WhatsApp</a>.`;
+        status.innerHTML = `No pudimos cargar la tienda actualizada. <a href="${waLink("Hola! Me pasan la carta?")}" target="_blank" rel="noopener">Pedila por WhatsApp</a>.`;
       }
     }
     products = rawP.map((r, i) => normProduct(Object.fromEntries(Object.entries(r).map(([k, v]) => [keyOf(k), v])), i))
