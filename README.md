@@ -52,9 +52,11 @@ Mientras no estén, se usa Arvo como respaldo. Los kanji usan Noto Serif JP (só
 
 ## Publicar
 
-Es un sitio estático publicado en GitHub Pages desde la rama `main`: https://aflordecake.com/
+Es un sitio estático. Dominio: https://aflordecake.com/ (Hostinger, desplegado desde la rama `main`). También queda una copia en GitHub Pages.
 
-Si se usa un dominio propio, reemplazar `https://aflordecake.com/` en `index.html` (canonical, Open Graph y datos estructurados), `robots.txt` y `sitemap.xml`.
+Si cambia el dominio, reemplazar `https://aflordecake.com/` en `index.html` (canonical, Open Graph y datos estructurados), `robots.txt` y `sitemap.xml`.
+
+Caché: después de cada cambio en CSS o JS, subir el número `?v=` de `styles.css`, `config.js` y `app.js` en `index.html`. El `.htaccess` deja CSS y JS en caché sólo 10 minutos.
 
 SEO: título y descripción locales, datos estructurados de negocio local (Bakery + cafetería con dirección y horarios), imagen para compartir `assets/img/og.jpg`, `sitemap.xml` y `robots.txt`. Después de publicar, conviene dar de alta el sitio en Google Search Console y cargar la URL en el perfil de Google del local.
 
