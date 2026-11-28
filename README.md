@@ -48,7 +48,7 @@ AlexandriaFLF.ttf
 AlexandriaFLF-Bold.ttf
 AlexandriaFLF-BoldItalic.ttf
 ```
-Mientras no estén, se usa Arvo como respaldo. Los kanji usan Noto Serif JP (sólo los caracteres necesarios).
+Mientras no estén, se usa Arvo como respaldo.
 
 ## Publicar
 
