@@ -728,3 +728,6 @@ figure { margin: 0; }
   .letter__sign { grid-template-columns: 1fr; }
   .route__map { width: 84px; height: 44px; }
 }
+
+/* Reloj y cómo llegar: 15% más chicos, sin sello */
+.hero__aside { zoom: .85; }
