@@ -2,7 +2,7 @@
 
 Sitio estático (HTML + CSS + JS, sin dependencias). La carta se carga desde una planilla de Google y todos los pedidos se cierran por WhatsApp. No hay pasarela de pago.
 
-Estética: índigo como color dominante, celeste y verde salvia para detalles, con acentos japoneses sutiles (kanji verticales, sello hanko, numerales 一二三, patrón seigaiha en el pie).
+Estética: índigo como color dominante, celeste y verde salvia para detalles. En el inicio, un reloj muestra en vivo si el local está abierto y, debajo, cómo llegar. En temporada navideña suma nieve, detalles rojos y una carta a Papá Noel que llega por WhatsApp.
 
 ## Ver en local
 
@@ -18,6 +18,9 @@ Abrir http://localhost:5173
 | `whatsapp` | Número en formato internacional sin `+` (ej. `5491123456789`) |
 | `instagram` | Usuario de Instagram |
 | `direccion`, `horarios`, `mapsUrl` | Datos del local (horarios vacío = no se muestra) |
+| `timezone`, `hours` | Horario de cada día para el reloj del inicio: `[apertura, cierre]` en horas (8.5 = 8:30), `null` = cerrado |
+| `navidad` | `true` activa nieve, detalles rojos y la carta a Papá Noel. Poner en `false` después de las fiestas |
+| `navidadIdeas` | Opciones para tildar en la carta a Papá Noel |
 | `sheetId` | ID de la planilla de Google (vacío = carta de ejemplo) |
 | `sheetTab` | Nombre de la pestaña (por defecto `productos`) |
 | `leadDays` | Días mínimos de anticipación para encargos |

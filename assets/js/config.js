@@ -11,7 +11,20 @@ window.AFDC_CONFIG = {
 
   // Datos del local
   direccion: "Cesar Díaz 756, Local 2 (dentro de Buena Letra Libros), Belén de Escobar",
-  horarios: "", // ej: "Martes a domingo · 9 a 20 h" (vacío = no se muestra)
+  horarios: "Lunes a sábado · 8 a 20 h · Domingo cerrado",
+
+  // Horario de atención para el reloj del inicio (hora de Buenos Aires).
+  // [apertura, cierre] en horas (se aceptan medias horas: 8.5 = 8:30). null = cerrado.
+  timezone: "America/Argentina/Buenos_Aires",
+  hours: {
+    lunes: [8, 20],
+    martes: [8, 20],
+    miercoles: [8, 20],
+    jueves: [8, 20],
+    viernes: [8, 20],
+    sabado: [8, 20],
+    domingo: null
+  },
   mapsUrl: "https://www.google.com/maps/search/?api=1&query=a+Flor+de+Cake&query_place_id=ChIJhwp8XgRhu5URdJziijlYq40",
 
   // Reseñas de Google
@@ -35,12 +48,21 @@ window.AFDC_CONFIG = {
 
   currency: "ARS",
 
+  // Temporada navideña: nieve en el inicio, detalles rojos y la carta a Papá Noel.
+  // Poner en false después de las fiestas.
+  navidad: true,
+  // Ideas que aparecen para tildar en la carta a Papá Noel
+  navidadIdeas: ["Pan dulce", "Budín navideño", "Cookies de jengibre", "Tronco de Navidad", "Caja de macarons", "Mesa dulce para las fiestas"],
+
   // Anticipación mínima para encargos (en días)
   leadDays: 3
 };
 
 /* Carta de ejemplo: se usa sólo mientras no haya planilla conectada. */
 window.AFDC_SAMPLE = [
+  { nombre: "Pan dulce artesanal", categoria: "Navidad", descripcion: "Masa de fermentación lenta con frutos secos, frutas abrillantadas y glaseado de almendras.", precio: "24000", porciones: "1 kg", foto: "", destacado: "si", disponible: "si" },
+  { nombre: "Tronco de Navidad", categoria: "Navidad", descripcion: "Bizcocho arrollado de chocolate, crema de avellanas y flores comestibles.", precio: "42000", porciones: "10 porciones", foto: "", destacado: "si", disponible: "si" },
+  { nombre: "Cookies de jengibre", categoria: "Navidad", descripcion: "Decoradas a mano con glasé. Caja de 12, lista para regalar.", precio: "14000", porciones: "12 unidades", foto: "", destacado: "", disponible: "si" },
   { nombre: "Carrot cake", categoria: "Porciones y tartas", descripcion: "Bizcocho especiado con nuez, frosting de queso y naranja, cáscara confitada y violas.", precio: "6500", porciones: "Porción", foto: "assets/img/carrot-cake.webp", destacado: "si", disponible: "si" },
   { nombre: "Tarta de limón", categoria: "Porciones y tartas", descripcion: "Masa sablé, crema de limón y merengue italiano, con una flor comestible arriba.", precio: "5800", porciones: "Individual", foto: "", destacado: "si", disponible: "si" },
   { nombre: "Torta de chocolate y dulce de leche", categoria: "Tortas enteras", descripcion: "Capas de bizcocho de chocolate, dulce de leche y ganache, con flores y crocante.", precio: "52000", porciones: "12 porciones", foto: "", destacado: "si", disponible: "si" },

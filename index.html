@@ -6,15 +6,14 @@
   <title>A Flor de Cake: La pastelería de Escobar</title>
   <meta name="description" content="Pastelería de autor en Escobar: tartas, tortas, macarons y panadería hechas todos los días. Tortas por encargo y pedidos por WhatsApp.">
   <meta name="theme-color" content="#03447c">
-  <link rel="icon" href="assets/img/emblem.svg" type="image/svg+xml">
+  <link rel="icon" href="assets/img/emblema.png" type="image/png">
   <meta property="og:title" content="A Flor de Cake: La pastelería de Escobar">
   <meta property="og:description" content="Vitrina, café y tortas por encargo. Pedidos por WhatsApp.">
   <meta property="og:image" content="assets/img/vitrina.webp">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- Arvo: respaldo de Alexandria FLF. Noto Serif JP: sólo los caracteres japoneses usados (subset). -->
+  <!-- Arvo: respaldo de Alexandria FLF -->
   <link href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500&text=%E8%8A%B1%E3%81%A8%E8%8F%93%E5%AD%90%E5%93%81%E6%9B%B8%E3%81%8D%E5%BA%97%E6%B3%A8%E6%96%87%E6%9D%A5%E4%B8%80%E4%BA%8C%E4%B8%89%E5%9B%9B%E4%BA%94%E5%85%AD%E5%96%AB%E8%8C%B6%E5%A3%B0%E5%AD%A3%E7%AF%80%E5%91%B3&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script type="application/ld+json">
   {
@@ -59,8 +58,8 @@
 <header class="nav" id="top">
   <div class="nav__inner">
     <a href="#top" class="nav__brand" aria-label="A Flor de Cake, inicio">
-      <svg class="nav__emblem" aria-hidden="true"><use href="#emblem"/></svg>
-      <span class="nav__word"><small>a</small> Flor <small>de</small> Cake</span>
+      <img class="nav__emblem" src="assets/img/emblema-blanco.png" alt="" width="392" height="342">
+      <img class="nav__word" src="assets/img/wordmark-blanco.png" alt="a Flor de Cake" width="710" height="124">
     </a>
     <nav class="nav__links" aria-label="Principal">
       <a href="#carta">La carta</a>
@@ -83,12 +82,60 @@
   <!-- HERO: foto a pantalla completa -->
   <section class="hero">
     <img class="hero__bg" src="assets/img/vitrina.webp" alt="Vitrina de A Flor de Cake con tartas de limón, macarons y tortas de chocolate decoradas con flores" width="1080" height="1350" fetchpriority="high">
+    <canvas class="snow" data-snow aria-hidden="true"></canvas>
     <div class="hero__content">
-      <p class="eyebrow">A Flor de Cake</p>
-      <h1 class="hero__title"><span class="sr-only">A Flor de Cake: </span>La pastelería<br>de <em>Escobar</em>.</h1>
+      <div class="hero__text">
+        <p class="eyebrow" data-hero-eyebrow>A Flor de Cake</p>
+        <h1 class="hero__title"><span class="sr-only">A Flor de Cake: </span>La pastelería<br>de <em>Escobar</em>.</h1>
+      </div>
+
+      <div class="hero__aside">
+      <!-- Reloj de horarios: dial de 24 h con el horario de hoy y la hora de Buenos Aires -->
+      <aside class="clock" data-clock aria-label="Horario de atención">
+        <span class="hanko" aria-hidden="true"><img src="assets/img/emblema-blanco.png" alt=""></span>
+        <svg class="clock__dial" viewBox="0 0 200 200" aria-hidden="true">
+          <circle class="clock__ring" cx="100" cy="100" r="92"/>
+          <g class="clock__ticks" data-clock-ticks></g>
+          <path class="clock__open" data-clock-arc d=""/>
+          <g class="clock__hand" data-clock-hand>
+            <line x1="100" y1="100" x2="100" y2="30"/>
+            <circle cx="100" cy="30" r="4"/>
+          </g>
+          <circle class="clock__hub" cx="100" cy="100" r="22"/>
+          <image href="assets/img/emblema-blanco.png" x="86" y="88" width="28" height="24.4"/>
+        </svg>
+        <div class="clock__info">
+          <p class="clock__now"><span data-clock-day></span> · <span data-clock-time></span> en Escobar</p>
+          <p class="clock__state"><span class="clock__dot" aria-hidden="true"></span><span data-clock-state>Horarios</span></p>
+          <p class="clock__next" data-clock-next></p>
+          <ol class="clock__week" data-clock-week aria-label="Días de atención"></ol>
+        </div>
+      </aside>
+
+      <!-- Cómo llegar -->
+      <a class="route" href="#" data-maps target="_blank" rel="noopener" aria-label="Cómo llegar: abrir en Google Maps">
+        <svg class="route__map" viewBox="0 0 132 64" aria-hidden="true">
+          <g class="route__streets">
+            <path d="M0 18H132M0 46H132M30 0V64M78 0V64M110 0V64"/>
+          </g>
+          <path class="route__path" d="M10 54C26 54 30 46 30 40S38 18 54 18H74C78 18 78 22 78 26V30"/>
+          <circle class="route__start" cx="10" cy="54" r="3.5"/>
+          <g class="route__pin" transform="translate(78 30)">
+            <path d="M0 0C-7-9-10-13-10-18A10 10 0 0 1 10-18C10-13 7-9 0 0Z"/>
+            <circle cx="0" cy="-18" r="3.6"/>
+          </g>
+        </svg>
+        <span class="route__text">
+          <span class="route__label">Cómo llegar</span>
+          <strong data-route-street>Cesar Díaz 756 · Local 2</strong>
+          <span class="route__hint" data-route-hint>Dentro de Buena Letra Libros · Belén de Escobar</span>
+        </span>
+        <span class="route__go" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M5 12h13M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </a>
+      </div>
     </div>
-    <span class="tate tate--hero" aria-hidden="true">花と菓子</span>
-    <span class="hanko" aria-hidden="true">花</span>
     <a href="#intro" class="hero__scroll" aria-label="Seguir bajando"><span></span></a>
   </section>
 
@@ -125,13 +172,54 @@
     </div>
   </section>
 
+  <!-- NAVIDAD: carta a Papá Noel -->
+  <section class="xmas" id="navidad" data-xmas>
+    <div class="wrap xmas__inner">
+      <div class="xmas__text">
+        <p class="eyebrow"><span class="kanji-n">✶</span> Navidad</p>
+        <h2>Escribile a<br><em>Papá Noel</em>.</h2>
+        <p class="xmas__lead">Contanos qué te gustaría encontrar en la mesa de Navidad. Papá Noel nos pasa la carta y nosotros la preparamos con tiempo.</p>
+        <ul class="xmas__facts">
+          <li>Encargos navideños abiertos</li>
+          <li>Cajas listas para regalar</li>
+          <li>Retiro en el local</li>
+        </ul>
+      </div>
+
+      <form class="letter" data-letter>
+        <span class="letter__stamp" aria-hidden="true"><img src="assets/img/emblema.png" alt=""></span>
+        <svg class="letter__postmark" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="pm" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+          <circle cx="60" cy="60" r="56"/><circle cx="60" cy="60" r="33"/>
+          <text><textPath href="#pm" textLength="272" lengthAdjust="spacing">POLO NORTE · ESCOBAR · NAVIDAD ·</textPath></text>
+          <text x="60" y="64" class="pm-year" data-xmas-year>2026</text>
+        </svg>
+
+        <p class="letter__hello">Querido Papá Noel:</p>
+        <label class="sr-only" for="letter-msg">Tu carta</label>
+        <textarea id="letter-msg" name="mensaje" rows="4" placeholder="Este año me porté bien y quiero…"></textarea>
+
+        <fieldset class="letter__wish">
+          <legend>Y si te sobra lugar en el trineo:</legend>
+          <div class="letter__chips" data-letter-ideas></div>
+        </fieldset>
+
+        <div class="letter__sign">
+          <label>Firma<input name="firma" autocomplete="given-name" required placeholder="Tu nombre"></label>
+          <label>Para el<input type="date" name="fecha"></label>
+        </div>
+        <button type="submit" class="btn btn--red">Enviar la carta por WhatsApp</button>
+        <p class="letter__fine">La carta nos llega a nosotros. Te respondemos para coordinar tu pedido navideño.</p>
+      </form>
+    </div>
+  </section>
+
   <!-- CARTA -->
   <section class="carta" id="carta">
     <div class="wrap">
       <header class="section-head">
-        <span class="tate" aria-hidden="true">品書き</span>
         <div>
-          <p class="eyebrow"><span class="kanji-n">一</span> La carta</p>
+          <p class="eyebrow"><span class="kanji-n">01</span> La carta</p>
           <h2>Lo que sale del horno</h2>
           <p class="section-head__note">Elegí, sumalo al pedido y lo cerramos por WhatsApp. No cobramos online: coordinamos seña, día y retiro en la conversación.</p>
         </div>
@@ -151,9 +239,8 @@
     <div class="wrap cafe__inner">
       <div class="cafe__text">
         <header class="section-head section-head--dark">
-          <span class="tate" aria-hidden="true">喫茶</span>
           <div>
-            <p class="eyebrow"><span class="kanji-n">二</span> Cafetería</p>
+            <p class="eyebrow"><span class="kanji-n">02</span> Cafetería</p>
             <h2>Un café,<br>y algo <em>rico</em>.</h2>
           </div>
         </header>
@@ -213,25 +300,24 @@
   <section class="encargos" id="encargos">
     <div class="wrap">
       <header class="section-head">
-        <span class="tate" aria-hidden="true">注文</span>
         <div>
-          <p class="eyebrow"><span class="kanji-n">三</span> Tortas por encargo</p>
+          <p class="eyebrow"><span class="kanji-n">03</span> Tortas por encargo</p>
           <h2>Tu torta, pensada<br>con tiempo.</h2>
         </div>
       </header>
       <ol class="steps">
         <li>
-          <span class="steps__n" aria-hidden="true">一</span>
+          <span class="steps__n" aria-hidden="true">01</span>
           <h3>Armás el pedido</h3>
           <p>Sumás lo que quieras desde la carta, elegís la fecha y nos lo mandás por WhatsApp.</p>
         </li>
         <li>
-          <span class="steps__n" aria-hidden="true">二</span>
+          <span class="steps__n" aria-hidden="true">02</span>
           <h3>Lo diseñamos juntos</h3>
           <p>Sabores, flores, paleta y frase. Si tenés una referencia, mandala. Confirmamos con una seña.</p>
         </li>
         <li>
-          <span class="steps__n" aria-hidden="true">三</span>
+          <span class="steps__n" aria-hidden="true">03</span>
           <h3>Retirás en el local</h3>
           <p>Te esperamos en la vitrina el día acordado. Consultanos por envíos en zona norte.</p>
         </li>
@@ -248,9 +334,8 @@
       </div>
       <div class="casa__text">
         <header class="section-head section-head--dark">
-          <span class="tate" aria-hidden="true">店</span>
           <div>
-            <p class="eyebrow"><span class="kanji-n">四</span> La casa</p>
+            <p class="eyebrow"><span class="kanji-n">04</span> La casa</p>
             <h2>Una pastelería<br>de barrio, con <em>flores</em>.</h2>
           </div>
         </header>
@@ -265,9 +350,8 @@
     <div class="wrap">
       <div class="resenas__top">
         <header class="section-head">
-          <span class="tate" aria-hidden="true">声</span>
           <div>
-            <p class="eyebrow"><span class="kanji-n">五</span> Reseñas</p>
+            <p class="eyebrow"><span class="kanji-n">05</span> Reseñas</p>
             <h2>Lo que dicen<br>en <span class="g-word" aria-label="Google"><span>G</span><span>o</span><span>o</span><span>g</span><span>l</span><span>e</span></span>.</h2>
           </div>
         </header>
@@ -289,9 +373,8 @@
   <section class="visita" id="visitanos">
     <div class="wrap visita__inner">
       <header class="section-head">
-        <span class="tate" aria-hidden="true">来店</span>
         <div>
-          <p class="eyebrow"><span class="kanji-n">六</span> Visitanos</p>
+          <p class="eyebrow"><span class="kanji-n">06</span> Visitanos</p>
           <h2>Te esperamos<br>en Escobar.</h2>
         </div>
       </header>

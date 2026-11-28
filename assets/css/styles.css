@@ -1,8 +1,8 @@
 /* =========================================================
    A Flor de Cake — estilos
    Índigo (aizome) como color dominante; celeste y verde salvia
-   para detalles. Acentos japoneses: kanji verticales (tategaki),
-   sello hanko, numerales 一二三, patrón seigaiha y espacio negativo.
+   para detalles. Detalles: 
+   sello con el emblema, patrón de olas en el pie y espacio negativo.
    ========================================================= */
 
 /* Alexandria FLF: dejar los .ttf en /assets/fonts con estos nombres.
@@ -117,10 +117,10 @@ figure { margin: 0; }
 .nav.is-scrolled { box-shadow: 0 1px 0 var(--line-light), 0 12px 30px -18px rgba(0, 0, 0, .5); }
 .nav__inner { width: var(--wrap); margin: 0 auto; height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .nav__brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--paper); }
-.nav__emblem { width: 28px; height: 28px; color: var(--sage); transition: transform 1.2s var(--ease); }
-.nav__brand:hover .nav__emblem { transform: rotate(60deg); }
-.nav__word { font-weight: 700; font-size: 19px; letter-spacing: -.01em; }
-.nav__word small { font-size: .6em; }
+/* logo original: sólo se escala con alto fijo y ancho automático (sin deformar) */
+.nav__brand { gap: 12px; }
+.nav__emblem { height: 34px; width: auto; }
+.nav__word { height: 24px; width: auto; }
 .nav__links { display: flex; gap: 40px; }
 .nav__links a {
   font-size: 11px; letter-spacing: .22em; text-transform: uppercase; text-decoration: none; color: rgba(255, 253, 248, .7);
@@ -370,7 +370,8 @@ figure { margin: 0; }
 }
 @media (max-width: 560px) {
   body { font-size: 16px; }
-  .nav__word { font-size: 18px; }
+  .nav__word { height: 20px; }
+  .nav__emblem { height: 30px; }
   .section-head { gap: 18px; }
   .tate { font-size: 13px; padding-left: 10px; }
   .filters, .steps, .encargos__foot, .casa__text > p { margin-left: 0; }
@@ -518,3 +519,212 @@ figure { margin: 0; }
 .g-word > span:nth-child(2), .g-word > span:nth-child(6) { color: #ea4335; }
 .g-word > span:nth-child(3) { color: #fbbc05; }
 .g-word > span:nth-child(5) { color: #34a853; }
+
+/* =========================================================
+   Reloj de horarios (hero)
+   ========================================================= */
+.hero__content { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; }
+.hero .hanko { position: absolute; right: auto; bottom: auto; top: -14px; left: -14px; }
+
+.clock {
+  position: relative; flex: none;
+  display: flex; align-items: center; gap: 22px;
+  padding: 18px 26px 18px 18px;
+  background: rgba(2, 47, 87, .42);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2);
+  border: 1px solid rgba(255, 253, 248, .16);
+  border-radius: 999px 28px 28px 999px;
+  color: var(--paper);
+  animation: rise 1s .4s var(--ease) both;
+  opacity: 0; transform: translateY(14px);
+}
+.clock__dial { width: 132px; height: 132px; flex: none; overflow: visible; }
+.clock__ring { fill: rgba(2, 47, 87, .35); stroke: rgba(255, 253, 248, .14); stroke-width: 1; }
+.clock__ticks line { stroke: rgba(255, 253, 248, .32); stroke-width: 1; }
+.clock__ticks line.major { stroke: rgba(255, 253, 248, .7); stroke-width: 1.4; }
+.clock__ticks text { fill: rgba(255, 253, 248, .55); font-family: var(--font); font-size: 10px; text-anchor: middle; dominant-baseline: central; letter-spacing: .04em; }
+.clock__open {
+  fill: none; stroke: var(--sage); stroke-width: 4; stroke-linecap: round;
+  stroke-dasharray: 600; stroke-dashoffset: 600;
+  animation: draw 1.6s .6s var(--ease) forwards;
+}
+.clock__open.is-dim { stroke: rgba(202, 209, 155, .3); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.clock__hand { transform-origin: 100px 100px; transform: rotate(0deg); }
+.clock__hand.is-ready { transition: transform 1.8s .5s cubic-bezier(.3, 1.3, .4, 1); }
+.clock__hand line { stroke: var(--paper); stroke-width: 1.6; stroke-linecap: round; }
+.clock__hand circle { fill: var(--paper); }
+.clock.is-open .clock__hand circle { fill: var(--sage); }
+.clock__hub { fill: var(--ai); stroke: rgba(255, 253, 248, .25); stroke-width: 1; }
+
+.clock__info { display: grid; gap: 4px; min-width: 190px; }
+.clock__now { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: rgba(255, 253, 248, .6); }
+.clock__state { display: flex; align-items: center; gap: 10px; font-size: 24px; line-height: 1.2; }
+.clock__dot { width: 9px; height: 9px; border-radius: 50%; background: rgba(255, 253, 248, .45); flex: none; }
+.clock.is-open .clock__dot { background: var(--sage); box-shadow: 0 0 0 0 rgba(202, 209, 155, .6); animation: pulse 2.4s infinite; }
+.clock.is-open .clock__state { font-style: italic; font-weight: 700; color: var(--sage); }
+.clock.is-soon .clock__dot { background: #f2c48d; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 9px rgba(202, 209, 155, 0); } 100% { box-shadow: 0 0 0 0 rgba(202, 209, 155, 0); } }
+.clock__next { font-size: 14px; color: rgba(255, 253, 248, .78); }
+.clock__week { list-style: none; margin: 10px 0 0; padding: 10px 0 0; display: flex; gap: 6px; border-top: 1px solid rgba(255, 253, 248, .16); }
+.clock__week li {
+  width: 22px; height: 22px; border-radius: 50%; display: grid; place-items: center;
+  font-size: 10px; letter-spacing: 0; color: rgba(255, 253, 248, .75);
+}
+.clock__week li.is-closed { color: rgba(255, 253, 248, .3); text-decoration: line-through; }
+.clock__week li.is-today { background: var(--paper); color: var(--ai); text-decoration: none; }
+
+@media (max-width: 900px) {
+  .hero { height: auto; min-height: 100svh; }
+  .hero__content { flex-direction: column; align-items: flex-start; gap: 28px; padding-top: 120px; }
+}
+@media (max-width: 560px) {
+  .clock { gap: 14px; padding: 12px 18px 12px 12px; border-radius: 999px 22px 22px 999px; width: 100%; }
+  .clock__dial { width: 96px; height: 96px; }
+  .clock__ticks text { display: none; }
+  .clock__info { min-width: 0; }
+  .clock__state { font-size: 19px; }
+  .clock__next { font-size: 13px; }
+  .clock__week { gap: 3px; }
+  .clock__week li { width: 20px; height: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .clock, .clock__open { opacity: 1; transform: none; stroke-dashoffset: 0; } }
+
+/* =========================================================
+   Sin escritura japonesa: numerales y sello
+   ========================================================= */
+:root { --red: #b8202e; --red-deep: #8f1622; }
+.tate { display: none; }
+.kanji-n { font-family: var(--font); font-size: 11px; letter-spacing: .1em; }
+.steps__n { font-family: var(--font); font-style: italic; font-weight: 700; font-size: 30px; }
+.hanko { background: var(--sage); box-shadow: inset 0 0 0 3px var(--sage), inset 0 0 0 4px var(--ai); }
+.hanko img { width: 70%; height: auto; }
+
+/* =========================================================
+   Tarjetas de la tienda: cuadradas
+   ========================================================= */
+.card__media { aspect-ratio: 1; border-radius: 4px; }
+.card__tag { top: 12px; bottom: auto; left: 12px; transform: none; }
+.card__tag--xmas { background: var(--red); color: #fff; }
+
+/* =========================================================
+   Hero: columna derecha (reloj + cómo llegar)
+   ========================================================= */
+.hero__aside { display: grid; gap: 12px; flex: none; }
+.route {
+  display: flex; align-items: center; gap: 16px;
+  padding: 12px 14px;
+  background: rgba(2, 47, 87, .42);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2);
+  border: 1px solid rgba(255, 253, 248, .16); border-radius: 22px;
+  color: var(--paper); text-decoration: none;
+  animation: rise 1s .6s var(--ease) both;
+  transition: border-color .3s, background .3s;
+}
+.route:hover { border-color: rgba(202, 209, 155, .6); background: rgba(2, 47, 87, .6); }
+.route__map { width: 104px; height: 50px; flex: none; border-radius: 12px; background: rgba(255, 253, 248, .06); }
+.route__streets path { fill: none; stroke: rgba(255, 253, 248, .12); stroke-width: 6; }
+.route__path { fill: none; stroke: var(--sage); stroke-width: 1.6; stroke-dasharray: 3 4; stroke-linecap: round; animation: march 1.4s linear infinite; }
+@keyframes march { to { stroke-dashoffset: -14; } }
+.route__start { fill: var(--paper); }
+.route__pin path { fill: var(--sage); }
+.route__pin circle { fill: var(--ai); }
+.route__text { display: grid; gap: 1px; flex: 1; min-width: 0; }
+.route__label { font-size: 10px; letter-spacing: .22em; text-transform: uppercase; color: rgba(255, 253, 248, .6); }
+.route__text strong { font-weight: 700; font-size: 15px; }
+.route__hint { font-size: 12px; color: rgba(255, 253, 248, .65); }
+.route__go { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--paper); color: var(--ai); flex: none; transition: transform .3s var(--ease); }
+.route__go svg { width: 18px; height: 18px; }
+.route:hover .route__go { transform: translateX(3px); }
+
+/* =========================================================
+   Modo navideño
+   ========================================================= */
+.snow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+.hero__content, .hero__scroll { z-index: 2; }
+
+.navidad .hanko { background: var(--red); box-shadow: inset 0 0 0 3px var(--red), inset 0 0 0 4px rgba(255, 255, 255, .8); }
+.navidad .route__pin path { fill: var(--red); }
+.navidad .route__pin circle { fill: #fff; }
+.navidad .nav__count { background: var(--red); }
+.navidad .kanji-n { color: var(--red); }
+.navidad .filters button[aria-selected="true"] { border-bottom-color: var(--red); }
+.navidad .steps__n { color: var(--red); }
+.navidad .nav.is-scrolled { box-shadow: inset 0 -3px 0 var(--red), 0 12px 30px -18px rgba(0, 0, 0, .5); }
+
+.btn--red { background: var(--red); color: #fff; }
+.btn--red:hover { background: var(--red-deep); }
+
+/* Carta a Papá Noel */
+.xmas { position: relative; padding: clamp(80px, 10vw, 140px) 0; background: var(--washi); overflow: hidden; }
+.xmas::before {
+  content: ""; position: absolute; inset: 0 0 auto; height: 6px;
+  background: repeating-linear-gradient(-45deg, var(--red) 0 14px, var(--paper) 14px 22px, var(--ai) 22px 36px, var(--paper) 36px 44px);
+}
+.xmas__inner { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(40px, 7vw, 110px); align-items: center; }
+.xmas h2 { font-size: clamp(34px, 4.2vw, 56px); }
+.xmas h2 em { color: var(--red); }
+.xmas__lead { margin-top: 22px; color: var(--ink-soft); max-width: 28em; }
+.xmas__facts { list-style: none; margin: 28px 0 0; padding: 0; display: grid; gap: 10px; }
+.xmas__facts li { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--ink); }
+.xmas__facts li::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--red); box-shadow: 0 0 0 4px rgba(184, 32, 46, .15); }
+
+.letter {
+  position: relative; display: grid; gap: 16px;
+  padding: 46px 44px 34px;
+  background:
+    linear-gradient(var(--paper), var(--paper)) padding-box,
+    repeating-linear-gradient(-45deg, var(--red) 0 16px, var(--paper) 16px 24px, var(--ai) 24px 40px, var(--paper) 40px 48px) border-box;
+  border: 9px solid transparent; border-radius: 6px;
+  box-shadow: 0 30px 60px -30px rgba(2, 47, 87, .45);
+  transform: rotate(-1deg);
+}
+.letter__stamp {
+  position: absolute; top: 22px; right: 22px; width: 64px; height: 74px; display: grid; place-items: center;
+  background: var(--paper);
+  border: 2px dotted rgba(3, 68, 124, .35); outline: 4px solid var(--paper);
+  box-shadow: 0 0 0 5px rgba(3, 68, 124, .1);
+  transform: rotate(4deg);
+}
+.letter__stamp img { width: 46px; height: auto; }
+.letter__postmark { position: absolute; top: 14px; right: 66px; width: 96px; height: 96px; transform: rotate(-14deg); opacity: .7; }
+.letter__postmark circle { fill: none; stroke: var(--red); stroke-width: 1.4; }
+.letter__postmark text { fill: var(--red); font-family: var(--font); font-size: 9.5px; letter-spacing: .12em; font-weight: 700; }
+.letter__postmark .pm-year { font-size: 15px; text-anchor: middle; letter-spacing: .05em; }
+.letter__hello { font-style: italic; font-weight: 700; font-size: 26px; color: var(--ai); margin-top: 26px; }
+.letter textarea {
+  font: inherit; font-size: 18px; color: var(--ink); resize: vertical;
+  border: 0; outline: 0; padding: 4px 2px 0; line-height: 36px; min-height: 148px;
+  background: repeating-linear-gradient(to bottom, transparent 0 35px, rgba(3, 68, 124, .18) 35px 36px);
+  background-attachment: local;
+}
+.letter textarea::placeholder { color: rgba(74, 98, 120, .55); font-style: italic; }
+.letter__wish { border: 0; padding: 0; margin: 0; }
+.letter__wish legend { font-size: 13px; color: var(--ink-soft); margin-bottom: 10px; padding: 0; }
+.letter__chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { position: relative; cursor: pointer; }
+.chip input { position: absolute; opacity: 0; pointer-events: none; }
+.chip span { display: inline-block; padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); font-size: 13px; color: var(--ink); transition: all .2s var(--ease); }
+.chip:hover span { border-color: var(--red); }
+.chip input:checked + span { background: var(--red); border-color: var(--red); color: #fff; }
+.chip input:focus-visible + span { outline: 2px solid var(--red); outline-offset: 2px; }
+.letter__sign { display: grid; grid-template-columns: 1.4fr 1fr; gap: 14px; }
+.letter__sign label { display: grid; gap: 4px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft); }
+.letter__sign input { font: inherit; font-size: 17px; letter-spacing: 0; text-transform: none; color: var(--ink); border: 0; border-bottom: 1px solid rgba(3, 68, 124, .3); background: transparent; padding: 6px 0; outline: 0; }
+.letter__sign input[name="firma"] { font-style: italic; font-weight: 700; }
+.letter__sign input:focus { border-color: var(--red); }
+.letter .btn--red { justify-self: start; margin-top: 4px; }
+.letter__fine { font-size: 12px; color: var(--ink-soft); }
+
+@media (max-width: 900px) {
+  .xmas__inner { grid-template-columns: 1fr; }
+  .hero__aside { width: 100%; max-width: 440px; }
+}
+@media (max-width: 560px) {
+  .letter { padding: 40px 22px 26px; transform: none; }
+  .letter__postmark { right: 52px; width: 78px; height: 78px; }
+  .letter__stamp { width: 52px; height: 60px; top: 18px; right: 16px; }
+  .letter__stamp img { width: 36px; }
+  .letter__sign { grid-template-columns: 1fr; }
+  .route__map { width: 84px; height: 44px; }
+}

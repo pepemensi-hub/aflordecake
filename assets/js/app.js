@@ -94,6 +94,7 @@
 
   function cardHTML(p, i) {
     const tag = !p.disponible ? '<span class="card__tag card__tag--off">Sin stock</span>'
+      : /navidad|fiestas/i.test(p.categoria) ? '<span class="card__tag card__tag--xmas">Navidad</span>'
       : p.destacado ? '<span class="card__tag">Favorito</span>' : "";
     const media = p.foto
       ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
@@ -229,6 +230,171 @@
   function observeReveal() { $$(".reveal:not(.is-in)").forEach((el) => (io ? io.observe(el) : el.classList.add("is-in"))); }
   $$(".section-head, .steps li, .casa__photos, .casa__text > p, .pause__text, .visita__facts, .score, .feats li, .menu__col, .mapa").forEach((el) => el.classList.add("reveal"));
   observeReveal();
+
+  /* ---------------- Navidad ---------------- */
+  (function navidad() {
+    const xmas = $("[data-xmas]");
+    if (!CFG.navidad) { xmas?.remove(); return; }
+    document.body.classList.add("navidad");
+    $("[data-hero-eyebrow]").textContent = "Navidad en A Flor de Cake";
+    $("[data-xmas-year]").textContent = new Date().getFullYear();
+
+    // carta a Papá Noel → WhatsApp
+    const ideas = $("[data-letter-ideas]");
+    ideas.innerHTML = (CFG.navidadIdeas || []).map((t, i) =>
+      `<label class="chip"><input type="checkbox" name="idea" value="${esc(t)}"><span>${esc(t)}</span></label>`).join("");
+    $("[data-letter]").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const f = new FormData(e.target);
+      const wish = f.getAll("idea");
+      const fecha = f.get("fecha") ? new Date(f.get("fecha") + "T12:00").toLocaleDateString("es-AR", { weekday: "long", day: "numeric", month: "long" }) : "";
+      const text = [
+        "Querido Papá Noel:",
+        f.get("mensaje") ? f.get("mensaje").trim() : "",
+        wish.length ? `\nY si te sobra lugar en el trineo: ${wish.join(", ")}.` : "",
+        fecha ? `Lo necesito para el ${fecha}.` : "",
+        `\nFirma: ${f.get("firma")}`,
+        "\n(Carta enviada desde la web de A Flor de Cake)"
+      ].filter(Boolean).join("\n");
+      window.open(waLink(text), "_blank", "noopener");
+    });
+
+    // nieve en el hero
+    const canvas = $("[data-snow]");
+    if (!canvas || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const ctx = canvas.getContext("2d");
+    let W = 0, H = 0, flakes = [], running = true, raf;
+    const rand = (a, b) => a + Math.random() * (b - a);
+    function make(top) {
+      const z = Math.random();               // profundidad: 0 lejos, 1 cerca
+      return {
+        x: rand(0, W), y: top ? rand(-H, 0) : rand(0, H),
+        r: 0.6 + z * z * 3.2, z,
+        vy: 0.25 + z * 0.9, sway: rand(0.4, 1.4), phase: rand(0, Math.PI * 2),
+        a: 0.35 + z * 0.55
+      };
+    }
+    function resize() {
+      const dpr = Math.min(devicePixelRatio || 1, 2);
+      W = canvas.clientWidth; H = canvas.clientHeight;
+      canvas.width = W * dpr; canvas.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const n = Math.min(170, Math.round((W * H) / 8500));
+      flakes = Array.from({ length: n }, () => make(false));
+    }
+    let t = 0;
+    function frame() {
+      t += 0.01;
+      ctx.clearRect(0, 0, W, H);
+      for (const f of flakes) {
+        f.y += f.vy;
+        f.x += Math.sin(t * f.sway + f.phase) * (0.25 + f.z * 0.5) + 0.12;
+        if (f.y - f.r > H) Object.assign(f, make(true), { y: -f.r });
+        if (f.x > W + 5) f.x = -5;
+        ctx.beginPath();
+        ctx.fillStyle = `rgba(255,255,255,${f.a})`;
+        if (f.r > 2.6) { ctx.shadowColor = "rgba(255,255,255,.6)"; ctx.shadowBlur = 6; } else ctx.shadowBlur = 0;
+        ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      if (running) raf = requestAnimationFrame(frame);
+    }
+    resize(); frame();
+    addEventListener("resize", resize);
+    new IntersectionObserver(([en]) => {
+      const vis = en.isIntersecting;
+      if (vis && !running) { running = true; frame(); }
+      if (!vis) { running = false; cancelAnimationFrame(raf); }
+    }).observe(canvas);
+  })();
+
+  /* ---------------- cómo llegar (hero) ---------------- */
+  (function route() {
+    const parts = CFG.direccion.match(/^(.*?)\s*\(([^)]*)\)\s*,?\s*(.*)$/);
+    if (parts) {
+      $("[data-route-street]").textContent = parts[1].replace(/,\s*/, " · ");
+      $("[data-route-hint]").textContent = [parts[2].charAt(0).toUpperCase() + parts[2].slice(1), parts[3]].filter(Boolean).join(" · ");
+    }
+  })();
+
+  /* ---------------- reloj de horarios ---------------- */
+  (function clock() {
+    const el = $("[data-clock]");
+    if (!el || !CFG.hours) return;
+    const DAYS = ["domingo", "lunes", "martes", "miercoles", "jueves", "viernes", "sabado"];
+    const NAMES = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+    const INITIAL = ["D", "L", "M", "M", "J", "V", "S"];
+    const tz = CFG.timezone || "America/Argentina/Buenos_Aires";
+    const CX = 100, CY = 100;
+    const polar = (r, h) => { const a = (h / 24) * 2 * Math.PI - Math.PI / 2; return [CX + r * Math.cos(a), CY + r * Math.sin(a)]; };
+    const fmtH = (h) => { const hh = Math.floor(h), mm = Math.round((h - hh) * 60); return mm ? `${hh}:${String(mm).padStart(2, "0")}` : `${hh}`; };
+
+    // marcas: 24 horas, mayores cada 6
+    $("[data-clock-ticks]").innerHTML = Array.from({ length: 24 }, (_, h) => {
+      const major = h % 6 === 0;
+      const [x1, y1] = polar(major ? 74 : 79, h), [x2, y2] = polar(84, h);
+      const label = major ? (() => { const [lx, ly] = polar(63, h); return `<text x="${lx}" y="${ly}">${h}</text>`; })() : "";
+      return `<line class="${major ? "major" : ""}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>${label}`;
+    }).join("");
+
+    // semana: lunes primero
+    const order = [1, 2, 3, 4, 5, 6, 0];
+    const week = $("[data-clock-week]");
+    week.innerHTML = order.map((d) => `<li data-d="${d}" class="${CFG.hours[DAYS[d]] ? "" : "is-closed"}" title="${NAMES[d]}${CFG.hours[DAYS[d]] ? ` · ${fmtH(CFG.hours[DAYS[d]][0])} a ${fmtH(CFG.hours[DAYS[d]][1])} h` : " · cerrado"}">${INITIAL[d]}</li>`).join("");
+
+    function nowInTz() {
+      const parts = Object.fromEntries(new Intl.DateTimeFormat("en-US", { timeZone: tz, weekday: "short", hour: "numeric", minute: "numeric", hourCycle: "h23" }).formatToParts(new Date()).map((p) => [p.type, p.value]));
+      const day = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].indexOf(parts.weekday);
+      return { day, h: Number(parts.hour) + Number(parts.minute) / 60, hh: parts.hour.padStart(2, "0"), mm: parts.minute.padStart(2, "0") };
+    }
+
+    function nextOpening(day, h) {
+      for (let i = 0; i < 8; i++) {
+        const d = (day + i) % 7, r = CFG.hours[DAYS[d]];
+        if (!r) continue;
+        if (i === 0 && h >= r[0]) continue;
+        const when = i === 0 ? "hoy" : i === 1 ? "mañana" : `el ${NAMES[d].toLowerCase()}`;
+        return `Abre ${when} a las ${fmtH(r[0])} h`;
+      }
+      return "";
+    }
+
+    let first = true;
+    function tick() {
+      const { day, h, hh, mm } = nowInTz();
+      const range = CFG.hours[DAYS[day]];
+      const open = !!range && h >= range[0] && h < range[1];
+
+      $("[data-clock-day]").textContent = NAMES[day];
+      $("[data-clock-time]").textContent = `${hh}:${mm}`;
+      $("[data-clock-state]").textContent = open ? "Abierto ahora" : "Cerrado ahora";
+      const left = range ? Math.round((range[1] - h) * 60) : 0;
+      $("[data-clock-next]").textContent = open
+        ? (left <= 60 ? `Cierra en ${left} min · últimos pedidos` : `Hoy hasta las ${fmtH(range[1])} h`)
+        : nextOpening(day, h);
+      el.classList.toggle("is-open", open);
+      el.classList.toggle("is-soon", open && left <= 60);
+
+      // arco del horario de hoy (si hoy cierra, muestra el del próximo día abierto, tenue)
+      let arcRange = range, dim = false;
+      if (!range) { for (let i = 1; i < 7; i++) { const r = CFG.hours[DAYS[(day + i) % 7]]; if (r) { arcRange = r; dim = true; break; } } }
+      if (arcRange) {
+        const [a0, a1] = arcRange, r = 88;
+        const [x0, y0] = polar(r, a0), [x1, y1] = polar(r, a1);
+        const large = (a1 - a0) / 24 > 0.5 ? 1 : 0;
+        $("[data-clock-arc]").setAttribute("d", `M${x0} ${y0} A${r} ${r} 0 ${large} 1 ${x1} ${y1}`);
+        $("[data-clock-arc]").classList.toggle("is-dim", dim);
+      }
+
+      // aguja (24 h, mediodía abajo)
+      const hand = $("[data-clock-hand]");
+      hand.style.transform = `rotate(${(h / 24) * 360}deg)`;
+      if (first) { hand.classList.add("is-ready"); first = false; }
+
+      $$("li", week).forEach((li) => li.classList.toggle("is-today", Number(li.dataset.d) === day));
+    }
+    tick();
+    setInterval(tick, 30000);
+  })();
 
   /* ---------------- reseñas de Google ---------------- */
   const G = CFG.google || {};
