@@ -225,8 +225,75 @@
     ? new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" })
     : null;
   function observeReveal() { $$(".reveal:not(.is-in)").forEach((el) => (io ? io.observe(el) : el.classList.add("is-in"))); }
-  $$(".section-head, .steps li, .casa__photos, .casa__text > p, .pause__text, .visita__facts").forEach((el) => el.classList.add("reveal"));
+  $$(".section-head, .steps li, .casa__photos, .casa__text > p, .pause__text, .visita__facts, .score").forEach((el) => el.classList.add("reveal"));
   observeReveal();
+
+  /* ---------------- reseñas de Google ---------------- */
+  const G = CFG.google || {};
+  const reviewsAll = G.placeId ? `https://search.google.com/local/reviews?placeid=${G.placeId}` : CFG.mapsUrl;
+  const reviewsWrite = G.placeId ? `https://search.google.com/local/writereview?placeid=${G.placeId}` : CFG.mapsUrl;
+  $$("[data-reviews-all]").forEach((a) => (a.href = reviewsAll));
+  $$("[data-reviews-write]").forEach((a) => (a.href = reviewsWrite));
+
+  const starsPct = (n) => `${Math.max(0, Math.min(5, Number(n) || 0)) / 5 * 100}%`;
+
+  function renderScore(rating, count) {
+    if (!rating) return;
+    $("[data-score]").hidden = false;
+    $("[data-score-n]").textContent = Number(rating).toLocaleString("es-AR", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    $("[data-score-stars]").style.setProperty("--pct", starsPct(rating));
+    $("[data-score-count]").textContent = count ? `${Number(count).toLocaleString("es-AR")} opiniones en Google` : "en Google";
+  }
+
+  function renderReviews(list, source) {
+    const items = list.filter((r) => r.texto && Number(r.estrellas || 5) >= 4).slice(0, 9);
+    $("[data-reviews]").innerHTML = items.map((r) => `<li class="review">
+      <span class="stars" style="--pct:${starsPct(r.estrellas || 5)}" role="img" aria-label="${esc(r.estrellas || 5)} de 5 estrellas"></span>
+      <p class="review__text">${esc(r.texto)}</p>
+      <p class="review__who">${r.foto ? `<img src="${esc(r.foto)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}<span><strong>${esc(r.autor)}</strong>${r.fecha ? ` · ${esc(r.fecha)}` : ""}</span></p>
+    </li>`).join("");
+    if (items.length && source) {
+      const p = document.createElement("p"); p.className = "resenas__src"; p.textContent = source;
+      $("[data-reviews]").after(p);
+    }
+  }
+
+  function loadMapsScript(key) {
+    return new Promise((ok, fail) => {
+      window.__afdcMaps = ok;
+      const s = document.createElement("script");
+      s.src = `https://maps.googleapis.com/maps/api/js?key=${encodeURIComponent(key)}&v=weekly&language=es&loading=async&callback=__afdcMaps`;
+      s.async = true; s.onerror = fail; document.head.append(s);
+    });
+  }
+
+  async function initReviews() {
+    renderScore(G.rating, G.reviewsCount);
+    if (G.apiKey && G.placeId) {
+      try {
+        await loadMapsScript(G.apiKey);
+        const { Place } = await google.maps.importLibrary("places");
+        const place = new Place({ id: G.placeId, requestedLanguage: "es" });
+        await place.fetchFields({ fields: ["rating", "userRatingCount", "reviews"] });
+        renderScore(place.rating, place.userRatingCount);
+        renderReviews((place.reviews || []).map((r) => ({
+          autor: r.authorAttribution?.displayName || "Cliente de Google",
+          foto: r.authorAttribution?.photoURI || "",
+          texto: r.text || "",
+          estrellas: r.rating,
+          fecha: r.relativePublishTimeDescription || ""
+        })), "Reseñas de Google");
+        return;
+      } catch (err) { console.warn("No se pudieron cargar las reseñas de Google:", err); }
+    }
+    if (CFG.sheetId && CFG.reviewsTab) {
+      try {
+        const rows = await loadSheet(CFG.reviewsTab);
+        renderReviews(rows.map((r) => ({ autor: pick(r, "autor", "nombre"), texto: pick(r, "texto", "resena", "comentario"), estrellas: pick(r, "estrellas", "puntaje") || 5, fecha: pick(r, "fecha") })), "Reseñas publicadas en Google");
+      } catch (err) { console.warn("Sin pestaña de reseñas:", err); }
+    }
+  }
+  initReviews();
 
   /* ---------------- carga de datos ---------------- */
   async function init() {

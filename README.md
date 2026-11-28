@@ -50,3 +50,14 @@ Mientras no estén, se usa Arvo como respaldo. Los kanji usan Noto Serif JP (só
 ## Publicar
 
 Es un sitio estático: se publica tal cual en GitHub Pages, Netlify o Vercel.
+
+## Reseñas de Google
+
+La sección muestra el puntaje (en `config.js → google.rating / reviewsCount`) y links para ver todas las reseñas y dejar una nueva (usa el `placeId` del local, ya cargado).
+
+Para mostrar reseñas completas hay dos opciones:
+
+- **Automático (recomendado):** crear una API key en Google Cloud con *Places API (New)* habilitada, restringida por HTTP referrer al dominio del sitio, y pegarla en `google.apiKey`. El puntaje, la cantidad y las últimas reseñas se actualizan solos (Google devuelve hasta 5).
+- **Manual:** agregar una pestaña **resenas** a la planilla (ver `plantilla-resenas.csv`) y copiar ahí reseñas reales de Google, textuales.
+
+Se muestran sólo reseñas de 4 estrellas o más.

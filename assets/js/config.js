@@ -10,9 +10,22 @@ window.AFDC_CONFIG = {
   instagram: "aflordecake",
 
   // Datos del local
-  direccion: "Escobar, Buenos Aires",
+  direccion: "Cesar Díaz 756, Local 2 (dentro de Buena Letra Libros), Belén de Escobar",
   horarios: "", // ej: "Martes a domingo · 9 a 20 h" (vacío = no se muestra)
-  mapsUrl: "https://maps.google.com/?q=A+Flor+de+Cake+Escobar",
+  mapsUrl: "https://www.google.com/maps/search/?api=1&query=a+Flor+de+Cake&query_place_id=ChIJhwp8XgRhu5URdJziijlYq40",
+
+  // Reseñas de Google
+  google: {
+    placeId: "ChIJhwp8XgRhu5URdJziijlYq40",
+    // Con una API key de Google Maps (Places API New, restringida a tu dominio)
+    // el puntaje y las últimas reseñas se cargan solos.
+    apiKey: "",
+    // Valores de respaldo mientras no haya API key (actualizar a mano de vez en cuando)
+    rating: 4.6,
+    reviewsCount: 353
+  },
+  // Pestaña opcional de la planilla con reseñas elegidas a mano (autor, texto, estrellas, fecha)
+  reviewsTab: "resenas",
 
   // ID de la planilla de Google (lo que va entre /d/ y /edit en la URL).
   // La planilla tiene que estar compartida como "Cualquier persona con el enlace: Lector".
