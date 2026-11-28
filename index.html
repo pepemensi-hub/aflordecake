@@ -14,7 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Arvo: respaldo de Alexandria FLF. Noto Serif JP: sólo los caracteres japoneses usados (subset). -->
   <link href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500&text=%E8%8A%B1%E3%81%A8%E8%8F%93%E5%AD%90%E5%93%81%E6%9B%B8%E3%81%8D%E5%BA%97%E6%B3%A8%E6%96%87%E6%9D%A5%E4%B8%80%E4%BA%8C%E4%B8%89%E5%9B%9B%E4%BA%94%E5%A3%B0%E5%AD%A3%E7%AF%80%E5%91%B3&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@500&text=%E8%8A%B1%E3%81%A8%E8%8F%93%E5%AD%90%E5%93%81%E6%9B%B8%E3%81%8D%E5%BA%97%E6%B3%A8%E6%96%87%E6%9D%A5%E4%B8%80%E4%BA%8C%E4%B8%89%E5%9B%9B%E4%BA%94%E5%85%AD%E5%96%AB%E8%8C%B6%E5%A3%B0%E5%AD%A3%E7%AF%80%E5%91%B3&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/styles.css">
   <script type="application/ld+json">
   {
@@ -60,6 +60,7 @@
     </a>
     <nav class="nav__links" aria-label="Principal">
       <a href="#carta">La carta</a>
+      <a href="#cafeteria">Cafetería</a>
       <a href="#encargos">Encargos</a>
       <a href="#casa">La casa</a>
       <a href="#resenas">Reseñas</a>
@@ -75,28 +76,48 @@
 
 <main>
 
-  <!-- HERO -->
+  <!-- HERO: foto a pantalla completa -->
   <section class="hero">
+    <img class="hero__bg" src="assets/img/vitrina.webp" alt="Vitrina de A Flor de Cake con tartas de limón, macarons y tortas de chocolate decoradas con flores" width="1080" height="1350" fetchpriority="high">
+    <div class="hero__content">
+      <p class="eyebrow">A Flor de Cake</p>
+      <h1 class="hero__title"><span class="sr-only">A Flor de Cake: </span>La pastelería<br>de <em>Escobar</em>.</h1>
+    </div>
+    <span class="tate tate--hero" aria-hidden="true">花と菓子</span>
+    <span class="hanko" aria-hidden="true">花</span>
+    <a href="#intro" class="hero__scroll" aria-label="Seguir bajando"><span></span></a>
+  </section>
+
+  <!-- INTRO: los detalles -->
+  <section class="intro" id="intro">
     <img class="deco deco--tr" src="assets/img/flores-sup.jpg" alt="" aria-hidden="true">
-    <img class="deco deco--bl" src="assets/img/flores-inf.jpg" alt="" aria-hidden="true">
-    <div class="hero__inner">
-      <div class="hero__text">
-        <p class="eyebrow">A Flor de Cake</p>
-        <h1 class="hero__title"><span class="sr-only">A Flor de Cake: </span>La pastelería<br>de <em>Escobar</em>.</h1>
-        <p class="hero__sub">La vitrina cambia todos los días. El antojo, no.</p>
-        <p class="hero__lead">Tartas, tortas, macarons y panadería hechas a mano cada mañana, con flores comestibles y frutas de estación. Pasá por el local o pedí por WhatsApp.</p>
-        <div class="hero__cta">
+    <div class="wrap intro__inner">
+      <div class="intro__text">
+        <p class="intro__sub">La vitrina cambia todos los días. <em>El antojo, no.</em></p>
+        <p class="intro__lead">Tartas, tortas, macarons y panadería hechas a mano cada mañana, con flores comestibles y frutas de estación. Café para tomar en el jardín o para llevar.</p>
+        <div class="intro__cta">
           <a href="#carta" class="btn btn--light">Ver la carta</a>
           <a href="#" class="btn btn--ghost" data-wa="Hola! Quería hacer un pedido.">Pedir por WhatsApp</a>
         </div>
       </div>
-      <figure class="hero__media">
-        <div class="frame">
-          <img src="assets/img/vitrina.webp" alt="Vitrina de A Flor de Cake con tartas de limón, macarons y tortas de chocolate decoradas con flores" width="1080" height="1350" fetchpriority="high">
-        </div>
-        <span class="hanko" aria-hidden="true">花</span>
-        <span class="tate tate--hero" aria-hidden="true">花と菓子</span>
-      </figure>
+      <ul class="feats">
+        <li>
+          <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#emblem" x="4" y="4" width="32" height="32"/></svg>
+          <strong>Pastelería flowermade</strong><span>Flores de buttercream y comestibles</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16h20v8a9 9 0 0 1-9 9h-2a9 9 0 0 1-9-9z"/><path d="M28 18h2.5a3.5 3.5 0 0 1 0 7H27"/><path d="M14 6c-1.5 2 1.5 3 0 5M19 6c-1.5 2 1.5 3 0 5M24 6c-1.5 2 1.5 3 0 5"/></svg>
+          <strong>Cafetería</strong><span>Café, limonadas y algo rico</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14h22l-1.6 19.2a2 2 0 0 1-2 1.8H12.6a2 2 0 0 1-2-1.8z"/><path d="M15 17v-5a5 5 0 0 1 10 0v5"/></svg>
+          <strong>Take away</strong><span>Cajas para regalar y compartir</span>
+        </li>
+        <li>
+          <svg viewBox="0 0 40 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 35V19"/><path d="M20 22c-7 0-11-5-11-13 7 0 11 4 11 13z"/><path d="M20 26c6 0 10-4 10-11-6 0-10 4-10 11z"/></svg>
+          <strong>Open garden</strong><span>Mesas al aire libre</span>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -121,6 +142,58 @@
     </div>
   </section>
 
+  <!-- CAFETERÍA -->
+  <section class="cafe" id="cafeteria">
+    <div class="wrap cafe__inner">
+      <div class="cafe__text">
+        <header class="section-head section-head--dark">
+          <span class="tate" aria-hidden="true">喫茶</span>
+          <div>
+            <p class="eyebrow"><span class="kanji-n">二</span> Cafetería</p>
+            <h2>Un café,<br>y algo <em>rico</em>.</h2>
+          </div>
+        </header>
+        <div class="menu">
+          <div class="menu__col">
+            <h3>Café &amp; bebidas</h3>
+            <ul>
+              <li><span>Americano</span><i></i></li>
+              <li><span>Latte</span><i></i></li>
+              <li><span>Cappuccino</span><i></i></li>
+              <li><span>Flat white</span><i></i></li>
+              <li><span>Café tiramisú</span><i></i><small>de la casa</small></li>
+              <li><span>Limonadas</span><i></i></li>
+            </ul>
+          </div>
+          <div class="menu__col">
+            <h3>Salado &amp; brunch</h3>
+            <ul>
+              <li><span>Tostada con huevo y palta</span><i></i></li>
+              <li><span>Focaccia</span><i></i></li>
+              <li><span>Trenza de queso y aceitunas</span><i></i></li>
+              <li><span>Scones</span><i></i></li>
+              <li><span>Sándwiches y ensaladas</span><i></i><small>mediodía</small></li>
+            </ul>
+          </div>
+          <div class="menu__col">
+            <h3>Para acompañar</h3>
+            <ul>
+              <li><span>Tarta frutal con crema de vainilla</span><i></i></li>
+              <li><span>Lemon pie con exprimido de naranja</span><i></i></li>
+              <li><span>Cake de almendras</span><i></i></li>
+              <li><span>Carrot cake</span><i></i></li>
+              <li><span>Macarons</span><i></i></li>
+            </ul>
+          </div>
+        </div>
+        <p class="menu__note">Carta completa y precios en el local. La propuesta cambia según la estación.</p>
+      </div>
+      <figure class="cafe__photo">
+        <img src="assets/img/cafe.webp" alt="Café para llevar con la manga de A Flor de Cake, frente al local" width="1080" height="1350" loading="lazy">
+      </figure>
+    </div>
+  </section>
+
   <!-- PAUSA -->
   <section class="pause">
     <figure class="pause__photo">
@@ -138,7 +211,7 @@
       <header class="section-head">
         <span class="tate" aria-hidden="true">注文</span>
         <div>
-          <p class="eyebrow"><span class="kanji-n">二</span> Tortas por encargo</p>
+          <p class="eyebrow"><span class="kanji-n">三</span> Tortas por encargo</p>
           <h2>Tu torta, pensada<br>con tiempo.</h2>
         </div>
       </header>
@@ -168,13 +241,12 @@
     <div class="wrap casa__inner">
       <div class="casa__photos">
         <figure class="casa__main"><img src="assets/img/equipo.webp" alt="El equipo de A Flor de Cake detrás del mostrador" width="1080" height="1350" loading="lazy"></figure>
-        <figure class="casa__side"><img src="assets/img/cafe.webp" alt="Café para llevar con la manga de A Flor de Cake, frente al local" width="1080" height="1350" loading="lazy"></figure>
       </div>
       <div class="casa__text">
         <header class="section-head section-head--dark">
           <span class="tate" aria-hidden="true">店</span>
           <div>
-            <p class="eyebrow"><span class="kanji-n">三</span> La casa</p>
+            <p class="eyebrow"><span class="kanji-n">四</span> La casa</p>
             <h2>Una pastelería<br>de barrio, con <em>flores</em>.</h2>
           </div>
         </header>
@@ -191,7 +263,7 @@
         <header class="section-head">
           <span class="tate" aria-hidden="true">声</span>
           <div>
-            <p class="eyebrow"><span class="kanji-n">四</span> Reseñas</p>
+            <p class="eyebrow"><span class="kanji-n">五</span> Reseñas</p>
             <h2>Lo que dicen<br>en <em>Google</em>.</h2>
           </div>
         </header>
@@ -215,7 +287,7 @@
       <header class="section-head">
         <span class="tate" aria-hidden="true">来店</span>
         <div>
-          <p class="eyebrow"><span class="kanji-n">五</span> Visitanos</p>
+          <p class="eyebrow"><span class="kanji-n">六</span> Visitanos</p>
           <h2>Te esperamos<br>en Escobar.</h2>
         </div>
       </header>
@@ -225,7 +297,12 @@
         <div><dt>Pedidos</dt><dd><a href="#" data-wa="Hola! Quería hacer un pedido.">WhatsApp</a></dd></div>
         <div><dt>Seguinos</dt><dd><a href="#" data-ig>Instagram</a></dd></div>
       </dl>
-      <a href="#" class="btn btn--solid visita__map" data-maps target="_blank" rel="noopener">Cómo llegar</a>
+      <div class="visita__side">
+        <a href="#" class="btn btn--solid" data-maps target="_blank" rel="noopener">Cómo llegar</a>
+      </div>
+      <div class="mapa">
+        <iframe data-map-embed title="Mapa: a Flor de Cake en Belén de Escobar" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+      </div>
     </div>
   </section>
 

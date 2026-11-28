@@ -217,6 +217,8 @@
   if (CFG.horarios) $("[data-hours]").textContent = CFG.horarios;
   else $("[data-hours]").parentElement.remove();
   $$("[data-maps]").forEach((a) => { a.href = CFG.mapsUrl; });
+  const mapQuery = encodeURIComponent("a Flor de Cake, " + CFG.direccion.replace(/\s*\([^)]*\)/, ""));
+  $$("[data-map-embed]").forEach((f) => { f.src = `https://maps.google.com/maps?q=${mapQuery}&z=16&hl=es&output=embed`; });
 
   const nav = $(".nav");
   addEventListener("scroll", () => nav.classList.toggle("is-scrolled", scrollY > 8), { passive: true });
@@ -225,7 +227,7 @@
     ? new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" })
     : null;
   function observeReveal() { $$(".reveal:not(.is-in)").forEach((el) => (io ? io.observe(el) : el.classList.add("is-in"))); }
-  $$(".section-head, .steps li, .casa__photos, .casa__text > p, .pause__text, .visita__facts, .score").forEach((el) => el.classList.add("reveal"));
+  $$(".section-head, .steps li, .casa__photos, .casa__text > p, .pause__text, .visita__facts, .score, .feats li, .menu__col, .mapa").forEach((el) => el.classList.add("reveal"));
   observeReveal();
 
   /* ---------------- reseñas de Google ---------------- */
