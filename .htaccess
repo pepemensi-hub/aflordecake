@@ -1,0 +1,15 @@
+# A Flor de Cake: caché del navegador
+<IfModule mod_headers.c>
+  # La página siempre se revalida, así los cambios se ven al toque
+  <FilesMatch "\.(html)$">
+    Header set Cache-Control "no-cache"
+  </FilesMatch>
+  # CSS y JS: 10 minutos (además llevan ?v= en index.html)
+  <FilesMatch "\.(css|js)$">
+    Header set Cache-Control "public, max-age=600"
+  </FilesMatch>
+  # Imágenes y fuentes: 30 días
+  <FilesMatch "\.(webp|jpg|jpeg|png|svg|woff2?|ttf|otf)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+</IfModule>
