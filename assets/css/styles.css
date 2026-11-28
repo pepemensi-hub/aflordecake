@@ -468,3 +468,53 @@ figure { margin: 0; }
   .mapa { aspect-ratio: 4 / 3; }
   .tate--hero { top: 96px; }
 }
+
+/* =========================================================
+   Formas de foto: nada de recuadros
+   ========================================================= */
+
+/* Carta: ventana en arco */
+.card__media { border-radius: 999px 999px 6px 6px; }
+.card__tag { top: auto; bottom: 14px; left: 50%; transform: translateX(-50%); white-space: nowrap; }
+
+/* Pausa: pétalo (dos esquinas redondeadas en diagonal) */
+.pause__photo img { border-radius: 0 50% 0 50%; aspect-ratio: 4 / 5; }
+.pause__photo { position: relative; }
+.pause__photo::before {
+  content: ""; position: absolute; inset: -14px 14px 14px -14px; z-index: -1;
+  border: 1px solid rgba(202, 209, 155, .4); border-radius: 0 50% 0 50%;
+}
+
+/* Cafetería: círculo con anillo desplazado (ensō) */
+.cafe__photo { position: sticky; top: 110px; }
+.cafe__photo img { aspect-ratio: 1; border-radius: 50%; object-position: 50% 50%; }
+.cafe__photo::after {
+  content: ""; position: absolute; inset: 0; transform: translate(12px, 10px) rotate(-8deg);
+  border-radius: 50%; border: 1px solid rgba(202, 209, 155, .45); border-left-color: transparent;
+  pointer-events: none;
+}
+
+/* La casa: flor de doce pétalos */
+.casa__photos { padding: 0; position: relative; }
+.casa__main { position: relative; }
+.casa__main img { aspect-ratio: 1; border-radius: 0; clip-path: url(#clip-flor); object-position: 50% 35%; }
+.casa__main::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; transform: rotate(15deg) scale(1.04);
+  background: var(--blue-2); opacity: .35; clip-path: url(#clip-flor);
+}
+.casa__main img { position: relative; z-index: 1; }
+
+/* Mapa: esquinas suaves en arco */
+.mapa { border-radius: 220px 220px 6px 6px / 120px 120px 6px 6px; }
+
+@media (max-width: 900px) {
+  .cafe__photo { position: relative; top: 0; margin-top: 12px; }
+  .casa__photos { max-width: 420px; }
+}
+
+/* "Google" con los colores de la marca */
+.g-word { font-weight: 700; letter-spacing: 0; }
+.g-word > span:nth-child(1), .g-word > span:nth-child(4) { color: #4285f4; }
+.g-word > span:nth-child(2), .g-word > span:nth-child(6) { color: #ea4335; }
+.g-word > span:nth-child(3) { color: #fbbc05; }
+.g-word > span:nth-child(5) { color: #34a853; }
