@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Arvo: respaldo de Alexandria FLF -->
   <link href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261128c">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261201c">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -124,9 +124,9 @@
     </a>
     <nav class="nav__links" aria-label="Principal">
       <a href="#carta">Tienda</a>
-      <a href="#cafeteria">Cafetería</a>
-      <a href="#encargos">Encargos</a>
-      <a href="#casa">La casa</a>
+      <a href="#la-carta">La carta</a>
+      <a href="#casa">La pastelería</a>
+      <a href="#nosotros">Quiénes somos</a>
       <a href="#resenas">Reseñas</a>
       <a href="#visitanos">Visitanos</a>
     </nav>
@@ -294,103 +294,220 @@
     </div>
   </section>
 
-  <!-- CAFETERÍA -->
-  <section class="cafe" id="cafeteria">
-    <div class="wrap cafe__inner">
-      <div class="cafe__text">
-        <header class="section-head section-head--dark">
-          <div>
-            <p class="eyebrow"><span class="kanji-n">02</span> Cafetería</p>
-            <h2>Un café,<br>y algo <em>rico</em>.</h2>
-          </div>
-        </header>
-        <div class="menu">
-          <div class="menu__col">
-            <h3>Café &amp; bebidas</h3>
-            <ul>
-              <li><span>Americano</span><i></i></li>
-              <li><span>Latte</span><i></i></li>
-              <li><span>Cappuccino</span><i></i></li>
-              <li><span>Flat white</span><i></i></li>
-              <li><span>Café tiramisú</span><i></i><small>de la casa</small></li>
-              <li><span>Limonadas</span><i></i></li>
-            </ul>
-          </div>
-          <div class="menu__col">
-            <h3>Salado &amp; brunch</h3>
-            <ul>
-              <li><span>Tostada con huevo y palta</span><i></i></li>
-              <li><span>Focaccia</span><i></i></li>
-              <li><span>Trenza de queso y aceitunas</span><i></i></li>
-              <li><span>Scones</span><i></i></li>
-              <li><span>Sándwiches y ensaladas</span><i></i><small>mediodía</small></li>
-            </ul>
-          </div>
-          <div class="menu__col">
-            <h3>Para acompañar</h3>
-            <ul>
-              <li><span>Tarta frutal con crema de vainilla</span><i></i></li>
-              <li><span>Lemon pie con exprimido de naranja</span><i></i></li>
-              <li><span>Cake de almendras</span><i></i></li>
-              <li><span>Carrot cake</span><i></i></li>
-              <li><span>Macarons</span><i></i></li>
-            </ul>
-          </div>
-        </div>
-        <p class="menu__note">Carta completa y precios en el local. La propuesta cambia según la estación.</p>
-      </div>
-      <figure class="cafe__photo">
-        <img src="assets/img/cafe.webp" alt="Café para llevar con la manga de A Flor de Cake, frente al local" width="1080" height="1350" loading="lazy">
-      </figure>
-    </div>
-  </section>
-
-  <!-- ENCARGOS -->
-  <section class="encargos" id="encargos">
+  <!-- LA CARTA: todo lo que se sirve en el local, sin precios -->
+  <section class="lacarta" id="la-carta">
     <div class="wrap">
-      <header class="section-head">
+      <header class="section-head section-head--dark">
         <div>
-          <p class="eyebrow"><span class="kanji-n">03</span> Tortas por encargo</p>
-          <h2>Tu torta, pensada<br>con tiempo.</h2>
+          <p class="eyebrow"><span class="kanji-n">02</span> La carta</p>
+          <h2>Para quedarse<br>en el <em>jardín</em>.</h2>
+          <p class="section-head__note">Lo que servimos en el local: café, té en hebras, pastelería, panadería y platos del mediodía.</p>
         </div>
       </header>
-      <ol class="steps">
-        <li>
-          <span class="steps__n" aria-hidden="true">01</span>
-          <h3>Armás el pedido</h3>
-          <p>Sumás lo que quieras desde la tienda, elegís la fecha y nos lo mandás por WhatsApp.</p>
-        </li>
-        <li>
-          <span class="steps__n" aria-hidden="true">02</span>
-          <h3>Lo diseñamos juntos</h3>
-          <p>Sabores, flores, paleta y frase. Si tenés una referencia, mandala. Confirmamos con una seña.</p>
-        </li>
-        <li>
-          <span class="steps__n" aria-hidden="true">03</span>
-          <h3>Retirás en el local</h3>
-          <p>Te esperamos en la vitrina el día acordado. Consultanos por envíos en zona norte.</p>
-        </li>
-      </ol>
-      <p class="encargos__foot"><span class="dot" aria-hidden="true"></span><span>Tortas por encargo: mínimo <strong data-lead>3</strong> días de anticipación. Mesas dulces y eventos: escribinos con tiempo.</span></p>
+
+      <div class="lacarta__tabs" role="tablist" aria-label="Secciones de la carta" data-lacarta-tabs>
+        <button type="button" role="tab" id="tab-cafe" aria-controls="lc-cafe" aria-selected="true">Cafetería</button>
+        <button type="button" role="tab" id="tab-te" aria-controls="lc-te" aria-selected="false" tabindex="-1">Té &amp; bebidas</button>
+        <button type="button" role="tab" id="tab-paste" aria-controls="lc-paste" aria-selected="false" tabindex="-1">Pastelería</button>
+        <button type="button" role="tab" id="tab-salado" aria-controls="lc-salado" aria-selected="false" tabindex="-1">Salado</button>
+      </div>
+
+      <!-- Cafetería -->
+      <div class="menu menu--carta" id="lc-cafe" role="tabpanel" aria-labelledby="tab-cafe">
+        <div class="menu__col">
+          <h3>Café</h3>
+          <ul>
+            <li><span>Espresso</span></li>
+            <li><span>Americano</span></li>
+            <li><span>Latte</span><p>1 extracción de café + leche</p></li>
+            <li><span>Flat white</span><p>2 extracciones de café + leche</p></li>
+            <li><span>Flor de café con leche</span></li>
+            <li><span>Capuccino</span><p>1 extracción de café + leche + canela y chocolate</p></li>
+            <li><span>Caramel machiatto</span></li>
+          </ul>
+        </div>
+        <div class="menu__col">
+          <h3>Café &amp; más</h3>
+          <ul>
+            <li><span>Moka</span><p>1 extracción de café + leche + chocolate</p></li>
+            <li><span>Hot choc</span><p>Chocolate caliente con leche</p></li>
+            <li><span>Iced latte</span></li>
+            <li><span>Chai latte</span><p>Infusión caliente de té chai con leche</p></li>
+            <li><span>Matcha latte</span></li>
+            <li><span>Adicional descafeinado</span></li>
+          </ul>
+        </div>
+        <div class="menu__col">
+          <h3>Kids friendly</h3>
+          <ul>
+            <li><span>Babyccino</span><p>½ extracción de café descafeinado con leche y cacao</p></li>
+            <li><span>Milkiccino</span><p>Leche tibia con espuma de leche</p></li>
+          </ul>
+          <p class="menu__badge">No cobramos adicional por leche vegetal</p>
+        </div>
+      </div>
+
+      <!-- Té y bebidas -->
+      <div class="menu menu--carta" id="lc-te" role="tabpanel" aria-labelledby="tab-te" hidden>
+        <div class="menu__col">
+          <h3>Té en hebras · Gran Jardín</h3>
+          <ul>
+            <li><span>Blend Magicario <small>Enciende la mente</small></span><p>Ginkgo biloba, té verde, piel de mandarina, lemongrass y cardamomo</p></li>
+            <li><span>Blend Limonelle <small>Nos renueva</small></span><p>Té negro, piel de limón, menta y jengibre</p></li>
+            <li><span>Blend Amorama <small>Una danza con las flores</small></span><p>Rosas, té negro, hibiscus, cascarilla de cacao, canela y vainilla</p></li>
+            <li><span>Blend Herbolaria <small>Nos contagia la libertad del monte</small></span><p>Peperina, poleo, palo amarillo y marcela</p></li>
+          </ul>
+        </div>
+        <div class="menu__col">
+          <h3>&nbsp;</h3>
+          <ul>
+            <li><span>Blend Floralina <small>Un encuentro con las flores que trae calma</small></span><p>Tilo, rosas, caléndula, azahar y jazmín</p></li>
+            <li><span>Blend Florilegio <small>Nos invita a pensar</small></span><p>Té verde, menta, melisa y flores de pensamiento</p></li>
+            <li><span>Masala chai <small>Energía y vitalidad</small></span><p>Té negro, jengibre, clavo de olor, cardamomo y pimienta</p></li>
+          </ul>
+        </div>
+        <div class="menu__col">
+          <h3>Bebidas</h3>
+          <ul>
+            <li><span>Jugo de naranja</span><p>Exprimido · botella 330 cc</p></li>
+            <li><span>Agua</span><p>Sin gas / con gas</p></li>
+            <li><span>Limonadas 500 cc</span><p>Menta y jengibre · Frambuesa e hibiscus · Maracuyá</p></li>
+          </ul>
+          <h3 class="menu__sub">Batidos frutales</h3>
+          <ul>
+            <li><span>Caramel banana <b class="menu__new">Nuevo</b></span><p>Banana, caramelo y leche</p></li>
+            <li><span>Tropical</span><p>Durazno, mango, maracuyá y limón</p></li>
+            <li><span>Flowermade</span><p>Frutilla, arándanos y lavanda</p></li>
+            <li><span>Berry milk</span><p>Banana, blueberry y leche</p></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Pastelería -->
+      <div class="menu menu--carta" id="lc-paste" role="tabpanel" aria-labelledby="tab-paste" hidden>
+        <div class="menu__col">
+          <h3>Mini cakes</h3>
+          <ul>
+            <li><span>Torta de peras y almendras</span></li>
+            <li><span>Apple crumble</span></li>
+            <li><span>Torta reina de nuez <b class="menu__new">Nuevo</b></span><p>Con dulce de leche, crema y frutillas</p></li>
+            <li><span>Lemon pie</span></li>
+            <li><span>Torta de lima</span></li>
+            <li><span>Rogel</span></li>
+            <li><span>Cheesecake frutos rojos</span></li>
+            <li><span>Cheesecake maracuyá</span></li>
+            <li><span>Brownie cheesecake</span></li>
+            <li><span>Mousse 2 chocos</span></li>
+            <li><span>Lingote carrot cake</span></li>
+            <li><span>Lingote chocoavellanas</span></li>
+            <li><span>Lingote brownie</span></li>
+            <li><span>Torta de cumpleaños</span></li>
+            <li><span>Tiramisú</span></li>
+          </ul>
+        </div>
+        <div class="menu__col">
+          <h3>Macarons</h3>
+          <ul>
+            <li><span>Frambuesa y rosa · Lima · Maracuyá · Chocolate amargo · Dulce de leche · Café</span></li>
+          </ul>
+          <h3 class="menu__sub">Dulces</h3>
+          <ul>
+            <li><span>Alfajor de dulce de leche</span></li>
+            <li><span>Muffin</span><p>Arándanos y curd de limón</p></li>
+            <li><span>Cookie Levain</span><p>Con nuez</p></li>
+            <li><span>Cookie Soy Fea pero Rica</span><p>2 chocolates, frambuesa y crumble</p></li>
+            <li><span>Brownie</span><p>Con chispas de chocolate</p></li>
+            <li><span>Chipá x 2</span></li>
+            <li><span>Yogurt natural <b class="menu__new">Nuevo</b></span><p>Con fruta y granola</p></li>
+          </ul>
+        </div>
+        <div class="menu__col">
+          <h3>Viennoiserie</h3>
+          <ul>
+            <li><span>Medialuna de manteca</span></li>
+            <li><span>Luna con jamón y queso</span></li>
+            <li><span>Pan au chocolat</span></li>
+            <li><span>Danish pastelera y pasas</span></li>
+            <li><span>Flan pâtissier</span></li>
+            <li><span>Anillo hojaldre y sésamo</span></li>
+            <li><span>Trenza de olivas</span></li>
+            <li><span>Roll de canela</span></li>
+            <li><span>Focaccia al molde individual</span></li>
+            <li><span>Tostadas</span><p>Pan de masa madre con queso y mermelada casera</p></li>
+          </ul>
+          <p class="menu__badge">Opcional pan gluten free</p>
+        </div>
+      </div>
+
+      <!-- Salado -->
+      <div class="menu menu--carta" id="lc-salado" role="tabpanel" aria-labelledby="tab-salado" hidden>
+        <div class="menu__col">
+          <h3>Platos del mediodía <b class="menu__new">Nuevo</b></h3>
+          <ul>
+            <li><span>Tarta del día con guarnición</span></li>
+            <li><span>Okonomiyaki</span><p>Tortilla japonesa de repollo con 2 salsas y algas nori</p></li>
+            <li><span>Ñoquis de primavera</span><p>De papa, con espárragos y arvejas salteadas en manteca de hierbas</p></li>
+            <li><span>Milanesa de pollo Popeye</span><p>Con ensalada de tomatitos de colores y pesto</p></li>
+          </ul>
+          <p class="menu__badge">Consultá cuáles hay hoy</p>
+        </div>
+        <div class="menu__col">
+          <h3>Ensaladas</h3>
+          <ul>
+            <li><span>Ensalada de la huerta</span><p>Hojas verdes, palta, tomates cherry, zanahoria y huevo</p></li>
+            <li><span>Ensalada de peras y queso parmesano</span><p>Con garrapiñada y reducción de aceto</p></li>
+          </ul>
+        </div>
+        <div class="menu__col">
+          <h3>Sándwiches <b class="menu__new">Nuevo</b></h3>
+          <ul>
+            <li><span>Sándwich tostado</span><p>De jamón y queso</p></li>
+            <li><span>Sándwich tostado</span><p>De lomito horneado y queso cheddar</p></li>
+            <li><span>Focaccia rellena</span><p>De vegetales salteados (vegana)</p></li>
+            <li><span>Avocado toast</span><p>Con tomates cherry, almendras tostadas, cebolla morada encurtida y huevo mollet</p></li>
+            <li><span>Wrap de pollo</span><p>Cebolla caramelizada y queso, con ensalada verde ranch</p></li>
+            <li><span>Wrap veggie</span><p>De choclo, cebolla y queso, con salsa harissa y hojas verdes</p></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="menu__note">Precios en el local. La propuesta cambia según la estación.</p>
     </div>
   </section>
 
-  <!-- LA CASA -->
+  <!-- LA PASTELERÍA -->
   <section class="casa" id="casa">
     <div class="wrap casa__inner">
       <div class="casa__photos">
-        <figure class="casa__main"><img src="assets/img/equipo.webp" alt="El equipo de A Flor de Cake detrás del mostrador" width="1080" height="1350" loading="lazy"></figure>
+        <figure class="casa__main"><img src="assets/img/cafe.webp" alt="Café para llevar con la manga de A Flor de Cake, frente al local" width="1080" height="1350" loading="lazy"></figure>
       </div>
       <div class="casa__text">
         <header class="section-head section-head--dark">
           <div>
-            <p class="eyebrow"><span class="kanji-n">04</span> La casa</p>
+            <p class="eyebrow"><span class="kanji-n">03</span> La pastelería</p>
             <h2>Un lugar donde<br>el sabor <em>florece</em>.</h2>
           </div>
         </header>
-        <p>Detrás del mostrador hay un equipo que empieza temprano para que la vitrina esté llena cuando abrimos. Hacemos todo acá: masas, cremas, merengues y cada flor que va arriba de una torta.</p>
+        <p>Estamos en Cesar Díaz 756, dentro de Buena Letra Libros: una vitrina llena de tortas, tartas y macarons, café de especialidad y mesas al aire libre en el jardín.</p>
         <p>Vení a tomar un café con algo rico, o llevate una caja para compartir.</p>
       </div>
+    </div>
+  </section>
+
+  <!-- QUIÉNES SOMOS -->
+  <section class="nosotros" id="nosotros">
+    <div class="wrap nosotros__inner">
+      <div class="nosotros__text">
+        <header class="section-head">
+          <div>
+            <p class="eyebrow"><span class="kanji-n">04</span> Quiénes somos</p>
+            <h2>Pastelería<br><em>flowermade</em>.</h2>
+          </div>
+        </header>
+        <p>Somos A Flor de Cake, una pastelería de autor en Belén de Escobar. Detrás del mostrador hay un equipo que empieza temprano para que la vitrina esté llena cuando abrimos.</p>
+        <p>Hacemos todo acá: masas, cremas, merengues y cada flor que va arriba de una torta. Trabajamos con frutas de estación y flores comestibles, y también damos workshops para quienes quieren aprender.</p>
+      </div>
+      <figure class="nosotros__photo"><img src="assets/img/equipo.webp" alt="El equipo de A Flor de Cake detrás del mostrador" width="1080" height="1350" loading="lazy"></figure>
     </div>
   </section>
 
@@ -489,7 +606,7 @@
   </aside>
 </div>
 
-<script src="assets/js/config.js?v=20261128c"></script>
-<script src="assets/js/app.js?v=20261128c"></script>
+<script src="assets/js/config.js?v=20261201a"></script>
+<script src="assets/js/app.js?v=20261201a"></script>
 </body>
 </html>

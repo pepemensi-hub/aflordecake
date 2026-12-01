@@ -23,21 +23,28 @@ Abrir http://localhost:5173
 | `navidadIdeas` | Opciones para tildar en la carta a Papá Noel |
 | `sheetId` | ID de la planilla de Google (vacío = carta de ejemplo) |
 | `sheetTab` | Nombre de la pestaña (por defecto `productos`) |
-| `leadDays` | Días mínimos de anticipación para encargos |
+| `leadDays` | Días mínimos de anticipación para la fecha del pedido |
+| `categorias` | Orden de las categorías de la tienda |
 
-## Planilla de Google
+## Planilla de Google (tienda)
 
-1. Crear una planilla con una pestaña **productos** (se puede importar `plantilla-productos.csv`).
-2. Compartir → *Cualquier persona con el enlace* → **Lector**.
-3. Copiar el ID de la URL (`docs.google.com/spreadsheets/d/`**ESTE_ID**`/edit`) y pegarlo en `sheetId`.
+1. Crear una planilla nueva en Google Sheets, renombrar la pestaña a **productos** e importar `plantilla-productos.csv` (Archivo → Importar → Subir → *Reemplazar hoja actual*).
+2. Seleccionar la columna **stock** (desde la fila 2) → Insertar → **Casilla de verificación**. Cada producto queda con su casilla: tildada = se vende, destildada = aparece como "Sin stock" con el link "Avisame cuando vuelva".
+3. Compartir → *Cualquier persona con el enlace* → **Lector**.
+4. Copiar el ID de la URL (`docs.google.com/spreadsheets/d/`**ESTE_ID**`/edit`) y pegarlo en `sheetId` de `config.js`.
 
-Columnas: `nombre, categoria, descripcion, precio, porciones, foto, destacado, disponible, orden`
+Columnas: `categoria, producto, precio, stock` (obligatorias) y `descripcion, porciones, foto, destacado` (opcionales).
+- `categoria`: Gifts & Box, Navidad, Big Cakes o Mini cakes. El orden de los botones sale de `categorias` en `config.js`; una categoría nueva aparece al final.
 - `precio` vacío → "A cotizar" con botón de cotizar por WhatsApp.
-- `disponible` = `no` → "Sin stock" con link "Avisame cuando vuelva".
+- `stock` destildado (o `no`) → "Sin stock". Vacío cuenta como disponible.
 - `destacado` = `si` → etiqueta "Favorito" y aparece primero.
 - `foto`: link de Google Drive (compartido como "Cualquier persona con el enlace") o cualquier URL de imagen.
 
 Los cambios en la planilla se ven al recargar el sitio (Google puede demorar 1–5 minutos).
+
+## La carta del local
+
+La sección **La carta** (`#la-carta` en `index.html`) muestra todo lo que se sirve en el local, sin precios, en cuatro pestañas: Cafetería, Té & bebidas, Pastelería y Salado. Se edita a mano en el HTML.
 
 ## Tipografía
 

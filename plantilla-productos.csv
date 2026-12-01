@@ -1,4 +1,25 @@
-nombre,categoria,descripcion,precio,porciones,foto,destacado,disponible,orden
-Torta Lambeth,Tortas de autor,"Bizcocho de vainilla y frambuesa, buttercream de merengue suizo y decoración vintage.",68000,15 porciones,https://drive.google.com/file/d/ID_DE_LA_FOTO/view,si,si,1
-Bento cake,Bento & mini,Torta para dos en caja individual.,24000,2 porciones,,,si,2
-Mesa dulce floral,Eventos,Se cotiza según el evento.,,A cotizar,,,si,3
+categoria,producto,precio,stock,descripcion,porciones,foto,destacado
+Gifts & Box,Caja de 6 macarons,18600,TRUE,"Seis macarons a elección: frambuesa y rosa, lima, maracuyá, chocolate amargo, dulce de leche o café.",6 unidades,,si
+Gifts & Box,Caja de 12 macarons,37200,TRUE,"Doce macarons surtidos, listos para regalar.",12 unidades,,
+Gifts & Box,Box de cookies,12000,TRUE,"Cookie Levain con nuez y Soy Fea pero Rica, en caja para regalar.",6 unidades,,
+Navidad,Pan dulce artesanal,24000,TRUE,"Masa de fermentación lenta con frutos secos, frutas abrillantadas y glaseado de almendras.",1 kg,,si
+Navidad,Tronco de Navidad,42000,TRUE,"Bizcocho arrollado de chocolate, crema de avellanas y flores comestibles.",10 porciones,,si
+Navidad,Cookies de jengibre,14000,TRUE,"Decoradas a mano con glasé. Caja de 12, lista para regalar.",12 unidades,,
+Big Cakes,Torta de chocolate y dulce de leche,52000,TRUE,"Capas de bizcocho de chocolate, dulce de leche y ganache, con flores y crocante.",12 porciones,,si
+Big Cakes,Tarta de matcha y frutos rojos,38000,TRUE,"Crema de matcha sobre base de almendras, frutos rojos de estación.",8 porciones,,
+Big Cakes,Torta de autor con flores,,TRUE,"Diseñada para tu celebración: sabores, paleta y flores a elección.",A cotizar,,
+Mini cakes,Torta de peras y almendras,8500,TRUE,,Individual,,
+Mini cakes,Apple crumble,8500,TRUE,,Individual,,
+Mini cakes,Torta reina de nuez,9500,TRUE,"Con dulce de leche, crema y frutillas.",Individual,,si
+Mini cakes,Lemon pie,8500,TRUE,,Individual,,
+Mini cakes,Torta de lima,9500,TRUE,,Individual,,
+Mini cakes,Rogel,9000,TRUE,,Individual,,
+Mini cakes,Cheesecake frutos rojos,9500,TRUE,,Individual,,
+Mini cakes,Cheesecake maracuyá,9500,TRUE,,Individual,,
+Mini cakes,Brownie cheesecake,9500,TRUE,,Individual,,
+Mini cakes,Mousse 2 chocos,9500,TRUE,,Individual,,
+Mini cakes,Lingote carrot cake,9500,TRUE,,Individual,https://aflordecake.com/assets/img/carrot-cake.webp,
+Mini cakes,Lingote chocoavellanas,9500,TRUE,,Individual,,
+Mini cakes,Lingote brownie,9500,TRUE,,Individual,,
+Mini cakes,Torta de cumpleaños,9500,TRUE,,Individual,,
+Mini cakes,Tiramisú,8500,TRUE,,Individual,,

@@ -87,7 +87,9 @@
   const emblem = '<svg aria-hidden="true"><use href="#emblem"/></svg>';
 
   function renderFilters() {
-    const cats = ["Todo", ...new Set(products.map((p) => p.categoria))];
+    const order = (CFG.categorias || []).map(keyOf);
+    const rank = (c) => { const i = order.indexOf(keyOf(c)); return i < 0 ? 99 : i; };
+    const cats = ["Todo", ...[...new Set(products.map((p) => p.categoria))].sort((a, b) => rank(a) - rank(b))];
     $("[data-filters]").innerHTML = cats.map((c) =>
       `<button type="button" role="tab" aria-selected="${c === activeCat}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
   }
@@ -221,7 +223,6 @@
   $$("[data-wa]").forEach((a) => { a.href = waLink(a.dataset.wa); a.target = "_blank"; a.rel = "noopener"; });
   $$("[data-ig]").forEach((a) => { a.href = `https://instagram.com/${CFG.instagram}`; a.target = "_blank"; a.rel = "noopener"; });
   $("[data-year]").textContent = new Date().getFullYear();
-  $("[data-lead]").textContent = CFG.leadDays;
 
   const minDate = new Date(Date.now() + CFG.leadDays * 864e5);
   $("[data-min-date]").min = minDate.toISOString().slice(0, 10);
@@ -240,12 +241,12 @@
     ? new IntersectionObserver((es) => es.forEach((en) => { if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); } }), { rootMargin: "0px 0px -8% 0px" })
     : null;
   function observeReveal() { $$(".reveal:not(.is-in)").forEach((el) => (io ? io.observe(el) : el.classList.add("is-in"))); }
-  $$(".section-head, .steps li, .casa__photos, .casa__text > p, .pause__text, .visita__facts, .score, .feats li, .menu__col, .mapa").forEach((el) => el.classList.add("reveal"));
+  $$(".section-head, .casa__photos, .casa__text > p, .nosotros__text > p, .nosotros__photo, .pause__text, .visita__facts, .score, .feats li, .menu__col, .mapa").forEach((el) => el.classList.add("reveal"));
   observeReveal();
 
   /* ---------------- Mapa del trineo: del Polo Norte a Escobar, al ritmo del scroll ---------------- */
   function sleighMap() {
-    const stops = [["navidad", "Carta a Papá Noel"], ["carta", "Tienda"], ["cafeteria", "Cafetería"], ["encargos", "Encargos"], ["casa", "La casa"], ["resenas", "Reseñas"], ["visitanos", "Escobar"]]
+    const stops = [["navidad", "Carta a Papá Noel"], ["carta", "Tienda"], ["la-carta", "La carta"], ["casa", "La pastelería"], ["nosotros", "Quiénes somos"], ["resenas", "Reseñas"], ["visitanos", "Escobar"]]
       .map(([id, label]) => ({ el: document.getElementById(id), id, label })).filter((s) => s.el);
     if (!stops.length) return;
     const NS = "http://www.w3.org/2000/svg";
@@ -333,7 +334,8 @@
       intro: '<rect x="-9" y="-6" width="18" height="15" rx="1.5" fill="var(--red)"/><rect x="-1.6" y="-6" width="3.2" height="15" fill="#fff"/><path d="M0-6c-3-6-9-5-7-1 1 2 5 1 7 1 2 0 6 1 7-1 2-4-4-5-7 1z" fill="none" stroke="#fff" stroke-width="1.6"/>',
       navidad: '<rect x="-10" y="-7" width="20" height="14" rx="1.5" fill="#fff" stroke="var(--red)" stroke-width="1.4"/><path d="M-10-7L0 1l10-8" fill="none" stroke="var(--red)" stroke-width="1.4"/><circle cx="0" cy="1" r="2.2" fill="var(--red)"/>',
       carta: '<rect x="-10" y="0" width="20" height="8" rx="1" fill="#f6e3c8"/><rect x="-7" y="-7" width="14" height="7" rx="1" fill="#fff"/><path d="M-10 3h20M-7-4h14" stroke="var(--red)" stroke-width="1.2"/><path d="M0-7v-5" stroke="#fff" stroke-width="1.4"/><circle cx="0" cy="-13" r="1.6" fill="#f2b23a"/>',
-      cafeteria: '<path d="M-8-5h13v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z" fill="#fff"/><path d="M5-2h2.5a2.6 2.6 0 0 1 0 5.2H5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M-4-8c-2-3 2-4 0-7M1-8c-2-3 2-4 0-7" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".8"/>',
+      nosotros: '<rect x="-9" y="-4" width="18" height="13" rx="1" fill="var(--sage)"/><rect x="-10.5" y="-8" width="21" height="5" rx="1" fill="var(--sage)"/><path d="M0-8v17M-10.5-5.5h21" stroke="var(--red)" stroke-width="2.4"/>',
+      "la-carta": '<path d="M-8-5h13v8a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6z" fill="#fff"/><path d="M5-2h2.5a2.6 2.6 0 0 1 0 5.2H5" fill="none" stroke="#fff" stroke-width="1.6"/><path d="M-4-8c-2-3 2-4 0-7M1-8c-2-3 2-4 0-7" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" opacity=".8"/>',
       encargos: '<rect x="-9" y="-4" width="18" height="13" rx="1" fill="var(--sage)"/><rect x="-10.5" y="-8" width="21" height="5" rx="1" fill="var(--sage)"/><path d="M0-8v17M-10.5-5.5h21" stroke="var(--red)" stroke-width="2.4"/><path d="M0-8c-4-6-9-3-5 0M0-8c4-6 9-3 5 0" fill="none" stroke="var(--red)" stroke-width="1.6"/>',
       casa: '<g fill="#fff">' + [0, 72, 144, 216, 288].map((a) => `<ellipse cx="0" cy="-6" rx="3.6" ry="6" transform="rotate(${a})"/>`).join("") + '</g><circle r="3" fill="#f2d27a"/>',
       resenas: '<path d="M0-11l3 7 7.5.6-5.7 4.9 1.8 7.4L0 5 -6.4 8.9l1.8-7.4-5.7-4.9 7.5-.6z" fill="#fbbc05"/>',
@@ -675,6 +677,23 @@
     }
   }
   initReviews();
+
+  /* ---------------- La carta: pestañas ---------------- */
+  const lcTabs = $("[data-lacarta-tabs]");
+  if (lcTabs) {
+    const tabs = $$("[role=tab]", lcTabs);
+    const select = (t) => tabs.forEach((b) => {
+      const on = b === t;
+      b.setAttribute("aria-selected", on); b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.getAttribute("aria-controls")).hidden = !on;
+    });
+    lcTabs.addEventListener("click", (e) => { const b = e.target.closest("[role=tab]"); if (b) select(b); });
+    lcTabs.addEventListener("keydown", (e) => {
+      const i = tabs.indexOf(document.activeElement); if (i < 0) return;
+      const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return;
+      const t = tabs[(i + d + tabs.length) % tabs.length]; select(t); t.focus(); e.preventDefault();
+    });
+  }
 
   /* ---------------- carga de datos ---------------- */
   async function init() {
