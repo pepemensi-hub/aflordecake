@@ -71,7 +71,7 @@
   const pick = (o, ...names) => { for (const n of names) if (o[n] !== undefined && o[n] !== "") return o[n]; return ""; };
   const normProduct = (r, i) => ({
     id: keyOf(pick(r, "categoria", "categorias", "tipo")) + "-" + (keyOf(pick(r, "nombre", "producto", "titulo")) || "p" + i),
-    nombre: clean(pick(r, "nombre", "producto", "titulo")),
+    nombre: renombrar(clean(pick(r, "nombre", "producto", "titulo"))),
     categoria: clean(pick(r, "categoria", "categorias", "tipo")) || "Otros",
     descripcion: pick(r, "descripcion", "detalle"),
     precio: toNumber(pick(r, "precio", "valor")),
@@ -87,6 +87,9 @@
     orden: Number(pick(r, "orden")) || 999
   });
 
+  // nombres que la web muestra distinto a la planilla (config.js → AFDC_NOMBRES)
+  const nombresWeb = Object.fromEntries(Object.entries(window.AFDC_NOMBRES || {}).map(([k, v]) => [keyOf(k), v]));
+  const renombrar = (n) => nombresWeb[keyOf(n)] || n;
   const fotosLocales = Object.fromEntries(Object.entries(window.AFDC_FOTOS || {}).map(([k, v]) => [keyOf(k), v]));
   const fotoLocal = (nombre) => [].concat(fotosLocales[keyOf(nombre)] || []);
   // nombre para el pedido: si el mismo producto está en dos categorías, aclara cuál
