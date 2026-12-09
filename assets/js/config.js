@@ -109,6 +109,7 @@ window.AFDC_FOTOS = {
   "Caja de 12 macarons": [AFDC_IMG + "macarons-12-a.webp", AFDC_IMG + "macarons-12-b.webp"],
   "Caja de 5 macarons": [AFDC_IMG + "macarons-5-a.webp", AFDC_IMG + "macarons-5-b.webp"],
   "Apple crumble": AFDC_IMG + "apple-crumble.webp",
+  "Torta reina de nuez": AFDC_IMG + "torta-reina-de-nuez.webp",
   // "Categoría: Nombre" = foto sólo para esa categoría
   "Mini cakes: Torta de peras y almendras": [AFDC_IMG + "mini-peras-almendras-a.webp", AFDC_IMG + "mini-peras-almendras-b.webp"]
 };
@@ -147,7 +148,7 @@ window.AFDC_SAMPLE = [
   // Mini cakes
   { categoria: "Mini cakes", producto: "Mini torta de peras y almendras", precio: "8500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "mini-peras-almendras-a.webp " + AFDC_IMG + "mini-peras-almendras-b.webp" },
   { categoria: "Mini cakes", producto: "Apple crumble", precio: "8500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "apple-crumble.webp" },
-  { categoria: "Mini cakes", producto: "Torta reina de nuez", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "", destacado: "si" },
+  { categoria: "Mini cakes", producto: "Torta reina de nuez", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "torta-reina-de-nuez.webp", destacado: "si" },
   { categoria: "Mini cakes", producto: "Mini lemon pie", precio: "8500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "lemon-pie.webp" },
   { categoria: "Mini cakes", producto: "Torta de lima", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "torta-de-lima.webp" },
   { categoria: "Mini cakes", producto: "Mini rogel", precio: "9000", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "rogel.webp" },
