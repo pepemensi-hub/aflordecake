@@ -70,7 +70,8 @@ window.AFDC_FOTOS = {
   "Blooming box": AFDC_IMG + "blooming-box.webp",
   "Sunshine box": AFDC_IMG + "sunshine-box.webp",
   // Varias fotos = galería deslizable en la tarjeta
-  "Caja X 5 galletitas decoradas": ["galletita-jengibre", "galletita-papa-noel", "galletita-estrella", "galletita-arbolito"].map((f) => AFDC_IMG + f + ".webp"),
+  "Caja X 5 galletitas decoradas": ["box-galletitas-5-deseos", "galletita-jengibre", "galletita-papa-noel", "galletita-estrella", "galletita-arbolito"].map((f) => AFDC_IMG + f + ".webp"),
+  "Box de galletitas 5 deseos": ["box-galletitas-5-deseos", "galletita-jengibre", "galletita-papa-noel", "galletita-estrella", "galletita-arbolito"].map((f) => AFDC_IMG + f + ".webp"),
   "Galletita decorada x u": ["galletita-papa-noel", "galletita-jengibre", "galletita-estrella", "galletita-arbolito"].map((f) => AFDC_IMG + f + ".webp"),
   "Garrapiñada de nueces pecan borla": AFDC_IMG + "borla-garrapinadas.webp",
   "Chupetin papa noel": AFDC_IMG + "chupetin-papa-noel.webp",
@@ -107,7 +108,7 @@ window.AFDC_SAMPLE = [
   { categoria: "Gifts & Box", producto: "Caja de 12 macarons", precio: "37200", stock: "TRUE", descripcion: "", porciones: "12 unidades", foto: "" },
   { categoria: "Gifts & Box", producto: "Caja de 5 macarons", precio: "15500", stock: "TRUE", descripcion: "", porciones: "5 unidades", foto: "" },
   // Navidad
-  { categoria: "Navidad", producto: "Caja de 5 galletitas decoradas", precio: "15000", stock: "TRUE", descripcion: "", porciones: "5 unidades", foto: ["galletita-jengibre", "galletita-papa-noel", "galletita-estrella", "galletita-arbolito"].map((f) => AFDC_IMG + f + ".webp").join(" "), destacado: "si" },
+  { categoria: "Navidad", producto: "Caja de 5 galletitas decoradas", precio: "15000", stock: "TRUE", descripcion: "", porciones: "5 unidades", foto: ["box-galletitas-5-deseos", "galletita-jengibre", "galletita-papa-noel", "galletita-estrella", "galletita-arbolito"].map((f) => AFDC_IMG + f + ".webp").join(" "), destacado: "si" },
   { categoria: "Navidad", producto: "Galletita decorada", precio: "4000", stock: "TRUE", descripcion: "", porciones: "Por unidad", foto: ["galletita-papa-noel", "galletita-jengibre", "galletita-estrella", "galletita-arbolito"].map((f) => AFDC_IMG + f + ".webp").join(" "), destacado: "si" },
   { categoria: "Navidad", producto: "Borla de garrapiñada de nueces pecan", precio: "6500", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "borla-garrapinadas.webp" },
   { categoria: "Navidad", producto: "Chupetín Papá Noel", precio: "2100", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "chupetin-papa-noel.webp", destacado: "si" },
