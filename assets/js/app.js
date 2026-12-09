@@ -77,14 +77,18 @@
     precio: toNumber(pick(r, "precio", "valor")),
     porciones: pick(r, "porciones", "tamano", "medida"),
     // sin foto en la planilla: usa la foto guardada en el sitio para ese producto (config.js → AFDC_FOTOS)
-    foto: photoUrl(pick(r, "foto", "imagen", "fotos", "image")) || fotoLocal(pick(r, "nombre", "producto", "titulo")),
+    // la planilla acepta varias fotos separadas por coma o espacio
+    fotos: (() => {
+      const deHoja = String(pick(r, "foto", "imagen", "fotos", "image")).split(/[s,|]+/).map(photoUrl).filter(Boolean);
+      return deHoja.length ? deHoja : fotoLocal(pick(r, "nombre", "producto", "titulo"));
+    })(),
     destacado: yes(pick(r, "destacado", "nuevo")),
     disponible: !no(pick(r, "disponible", "stock")),
     orden: Number(pick(r, "orden")) || 999
   });
 
   const fotosLocales = Object.fromEntries(Object.entries(window.AFDC_FOTOS || {}).map(([k, v]) => [keyOf(k), v]));
-  const fotoLocal = (nombre) => fotosLocales[keyOf(nombre)] || "";
+  const fotoLocal = (nombre) => [].concat(fotosLocales[keyOf(nombre)] || []);
   // nombre para el pedido: si el mismo producto está en dos categorías, aclara cuál
   const bagName = (p) => products.some((x) => x !== p && keyOf(x.nombre) === keyOf(p.nombre)) ? `${p.nombre} (${p.categoria})` : p.nombre;
 
@@ -108,9 +112,13 @@
     const tag = !p.disponible ? '<span class="card__tag card__tag--off">Sin stock</span>'
       : /navidad|fiestas/i.test(p.categoria) ? '<span class="card__tag card__tag--xmas">Navidad</span>'
       : p.destacado ? '<span class="card__tag">Favorito</span>' : "";
-    const media = p.foto
-      ? `<img src="${esc(p.foto)}" alt="${esc(p.nombre)}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`
-      : "";
+    const img = (src, n) => `<img src="${esc(src)}" alt="${esc(p.nombre)}${n ? ` (foto ${n})` : ""}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`;
+    const media = p.fotos.length > 1
+      ? `<div class="card__slides" data-slides>${p.fotos.map((f, n) => img(f, n + 1)).join("")}</div>
+        <button type="button" class="card__nav card__nav--prev" data-slide="-1" aria-label="Foto anterior">‹</button>
+        <button type="button" class="card__nav card__nav--next" data-slide="1" aria-label="Foto siguiente">›</button>
+        <div class="card__dots" aria-hidden="true">${p.fotos.map((_, n) => `<i${n ? "" : ' class="on"'}></i>`).join("")}</div>`
+      : p.fotos.length ? img(p.fotos[0]) : "";
     let actions;
     if (!p.disponible) {
       actions = `<a class="link" href="${waLink(`Hola! Me avisan cuando vuelva a estar disponible "${p.nombre}"?`)}" target="_blank" rel="noopener">Avisame cuando vuelva</a>`;
@@ -144,6 +152,21 @@
     const b = e.target.closest("[data-cat]"); if (!b) return;
     activeCat = b.dataset.cat; renderFilters(); renderGrid();
   });
+  // galería de fotos deslizable: flechas y puntitos
+  $("[data-grid]").addEventListener("click", (e) => {
+    const nav = e.target.closest("[data-slide]"); if (!nav) return;
+    const track = nav.parentElement.querySelector("[data-slides]");
+    const n = Math.round(track.scrollLeft / track.clientWidth) + Number(nav.dataset.slide);
+    const last = track.children.length - 1, to = n < 0 ? last : n > last ? 0 : n;
+    track.scrollTo({ left: to * track.clientWidth, behavior: "smooth" });
+    markDot(track, to);
+  });
+  const markDot = (track, n) => [...track.parentElement.querySelectorAll(".card__dots i")].forEach((d, i) => d.classList.toggle("on", i === n));
+  $("[data-grid]").addEventListener("scroll", (e) => {
+    const track = e.target; if (!track.matches?.("[data-slides]")) return;
+    markDot(track, Math.round(track.scrollLeft / track.clientWidth));
+  }, true);
+
   $("[data-grid]").addEventListener("click", (e) => {
     const b = e.target.closest("[data-add]"); if (!b) return;
     addToBag(b.dataset.add);
