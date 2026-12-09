@@ -80,7 +80,7 @@
     // la planilla acepta varias fotos separadas por coma o espacio
     fotos: (() => {
       const deHoja = String(pick(r, "foto", "imagen", "fotos", "image")).split(/[s,|]+/).map(photoUrl).filter(Boolean);
-      return deHoja.length ? deHoja : fotoLocal(pick(r, "nombre", "producto", "titulo"));
+      return deHoja.length ? deHoja : fotoLocal(pick(r, "nombre", "producto", "titulo"), pick(r, "categoria", "categorias", "tipo"));
     })(),
     destacado: yes(pick(r, "destacado", "nuevo")),
     disponible: !no(pick(r, "disponible", "stock")),
@@ -91,7 +91,8 @@
   const nombresWeb = Object.fromEntries(Object.entries(window.AFDC_NOMBRES || {}).map(([k, v]) => [keyOf(k), v]));
   const renombrar = (n) => nombresWeb[keyOf(n)] || n;
   const fotosLocales = Object.fromEntries(Object.entries(window.AFDC_FOTOS || {}).map(([k, v]) => [keyOf(k), v]));
-  const fotoLocal = (nombre) => [].concat(fotosLocales[keyOf(nombre)] || []);
+  // primero busca "Categoría: Nombre" (para productos que están en dos categorías), después sólo el nombre
+  const fotoLocal = (nombre, categoria) => [].concat(fotosLocales[keyOf(categoria) + keyOf(nombre)] || fotosLocales[keyOf(nombre)] || []);
   // nombre para el pedido: si el mismo producto está en dos categorías, aclara cuál
   const bagName = (p) => products.some((x) => x !== p && keyOf(x.nombre) === keyOf(p.nombre)) ? `${p.nombre} (${p.categoria})` : p.nombre;
 

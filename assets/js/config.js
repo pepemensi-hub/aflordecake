@@ -64,7 +64,8 @@ window.AFDC_CONFIG = {
 };
 
 /* Fotos de productos guardadas en el sitio. Si la planilla no trae foto,
-   se usa la de acá buscando por nombre (no importan mayúsculas, tildes ni espacios). */
+   se usa la de acá buscando por nombre (no importan mayúsculas, tildes ni espacios).
+   Si el mismo nombre está en dos categorías, se puede usar "Categoría: Nombre". */
 var AFDC_IMG = "assets/img/productos/";
 /* Nombres que la web muestra distinto a como están en la planilla: "nombre en la planilla": "nombre en la web" */
 window.AFDC_NOMBRES = {
@@ -107,7 +108,9 @@ window.AFDC_FOTOS = {
   "Brownie cheesecake": AFDC_IMG + "brownie-cheesecake.webp",
   "Caja de 12 macarons": [AFDC_IMG + "macarons-12-a.webp", AFDC_IMG + "macarons-12-b.webp"],
   "Caja de 5 macarons": [AFDC_IMG + "macarons-5-a.webp", AFDC_IMG + "macarons-5-b.webp"],
-  "Apple crumble": AFDC_IMG + "apple-crumble.webp"
+  "Apple crumble": AFDC_IMG + "apple-crumble.webp",
+  // "Categoría: Nombre" = foto sólo para esa categoría
+  "Mini cakes: Torta de peras y almendras": [AFDC_IMG + "mini-peras-almendras-a.webp", AFDC_IMG + "mini-peras-almendras-b.webp"]
 };
 
 /* Carta de respaldo: se muestra si no hay planilla o si Google no responde (copia del 2026-12-09). */
@@ -142,7 +145,7 @@ window.AFDC_SAMPLE = [
   { categoria: "Big Cakes", producto: "Torta de cumple con merengue", precio: "", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "torta-cumple-merengue.webp" },
   { categoria: "Big Cakes", producto: "Torta de cumple con ganache", precio: "", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "torta-cumple-ganache.webp" },
   // Mini cakes
-  { categoria: "Mini cakes", producto: "Mini torta de peras y almendras", precio: "8500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "" },
+  { categoria: "Mini cakes", producto: "Mini torta de peras y almendras", precio: "8500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "mini-peras-almendras-a.webp " + AFDC_IMG + "mini-peras-almendras-b.webp" },
   { categoria: "Mini cakes", producto: "Apple crumble", precio: "8500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "apple-crumble.webp" },
   { categoria: "Mini cakes", producto: "Torta reina de nuez", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "", destacado: "si" },
   { categoria: "Mini cakes", producto: "Mini lemon pie", precio: "8500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "lemon-pie.webp" },
