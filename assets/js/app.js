@@ -143,14 +143,42 @@
     </article>`;
   }
 
+  /* Buscador: cada palabra escrita tiene que ser el comienzo de alguna palabra del producto
+     ("mac" → macarons, "tor cum" → torta de cumpleaños). Sin tildes ni mayúsculas. */
+  let query = "";
+  const words = (s) => String(s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").split(/[^a-z0-9ñ]+/).filter(Boolean);
+  const matches = (p) => {
+    const terms = words(query); if (!terms.length) return true;
+    const pool = words(`${p.nombre} ${p.categoria} ${p.descripcion}`);
+    return terms.every((t) => pool.some((w) => w.startsWith(t)));
+  };
+
   function renderGrid() {
-    const list = products.filter((p) => activeCat === "Todo" || p.categoria === activeCat);
-    $("[data-grid]").innerHTML = list.map(cardHTML).join("") || '<p class="shop__status">No hay productos en esta categoría por ahora.</p>';
+    // buscando, se busca en toda la tienda (sin importar la categoría elegida)
+    const list = products.filter((p) => (query ? true : activeCat === "Todo" || p.categoria === activeCat) && matches(p));
+    const empty = query
+      ? `<p class="shop__status">No encontramos “${esc(query)}”. <a href="${waLink(`Hola! Tienen ${query}?`)}" target="_blank" rel="noopener">Consultanos por WhatsApp</a>.</p>`
+      : '<p class="shop__status">No hay productos en esta categoría por ahora.</p>';
+    $("[data-grid]").innerHTML = list.map(cardHTML).join("") || empty;
+  }
+
+  const searchEl = $("[data-search]"), clearEl = $("[data-search-clear]");
+  if (searchEl) {
+    const run = () => {
+      query = searchEl.value.trim();
+      clearEl.hidden = !query;
+      $("[data-filters]").classList.toggle("is-searching", !!query);
+      renderGrid();
+    };
+    searchEl.addEventListener("input", run);
+    clearEl.addEventListener("click", () => { searchEl.value = ""; run(); searchEl.focus(); });
   }
 
   $("[data-filters]").addEventListener("click", (e) => {
     const b = e.target.closest("[data-cat]"); if (!b) return;
-    activeCat = b.dataset.cat; renderFilters(); renderGrid();
+    activeCat = b.dataset.cat;
+    if (searchEl?.value) { searchEl.value = ""; query = ""; clearEl.hidden = true; $("[data-filters]").classList.remove("is-searching"); }
+    renderFilters(); renderGrid();
   });
   // galería de fotos deslizable: flechas y puntitos
   $("[data-grid]").addEventListener("click", (e) => {

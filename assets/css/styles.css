@@ -977,3 +977,21 @@ figure { margin: 0; }
 .card__dots { position: absolute; left: 0; right: 0; bottom: 12px; z-index: 2; display: flex; justify-content: center; gap: 6px; pointer-events: none; }
 .card__dots i { width: 6px; height: 6px; border-radius: 50%; background: rgba(255, 253, 248, .55); transition: background .3s, transform .3s; }
 .card__dots i.on { background: #fffdf8; transform: scale(1.25); }
+
+/* Buscador de la tienda */
+.shop-search { position: relative; max-width: 420px; margin: 0 0 30px 42px; }
+.shop-search__icon { position: absolute; left: 0; top: 50%; width: 18px; height: 18px; margin-top: -9px; fill: none; stroke: var(--ai); stroke-width: 1.6; stroke-linecap: round; opacity: .7; pointer-events: none; }
+.shop-search input {
+  width: 100%; padding: 10px 32px 10px 30px; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+  background: none; color: var(--ai); font: inherit; font-size: 16px; outline: none; transition: border-color .25s var(--ease);
+  -webkit-appearance: none; appearance: none;
+}
+.shop-search input::placeholder { color: var(--ink-soft); opacity: .6; }
+.shop-search input:focus { border-bottom-color: var(--ai); }
+.shop-search input::-webkit-search-cancel-button { display: none; }
+.shop-search__clear { position: absolute; right: 0; top: 50%; transform: translateY(-50%); border: 0; background: none; color: var(--ink-soft); font-size: 22px; line-height: 1; padding: 4px 6px; cursor: pointer; }
+.shop-search__clear:hover { color: var(--ai); }
+.filters.is-searching button { opacity: .45; }
+.filters.is-searching button[aria-selected="true"] { border-bottom-color: transparent; }
+.shop__status a { color: var(--ai); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 560px) { .shop-search { margin-left: 0; max-width: none; } }

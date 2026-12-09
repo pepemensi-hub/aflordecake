@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- Arvo: respaldo de Alexandria FLF -->
   <link href="https://fonts.googleapis.com/css2?family=Arvo:ital,wght@0,400;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/styles.css?v=20261209c">
+  <link rel="stylesheet" href="assets/css/styles.css?v=20261209g">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -284,6 +284,13 @@
           <p class="section-head__note">Elegí, sumalo al pedido y lo cerramos por WhatsApp. No cobramos online: coordinamos seña, día y retiro en la conversación.</p>
         </div>
       </header>
+
+      <div class="shop-search" role="search">
+        <label class="sr-only" for="buscar">Buscar en la tienda</label>
+        <svg class="shop-search__icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="buscar" type="search" placeholder="Buscar: torta, galletita, box…" autocomplete="off" spellcheck="false" data-search>
+        <button type="button" class="shop-search__clear" aria-label="Borrar búsqueda" data-search-clear hidden>×</button>
+      </div>
 
       <div class="filters" role="tablist" aria-label="Categorías" data-filters></div>
 
@@ -607,6 +614,6 @@
 </div>
 
 <script src="assets/js/config.js?v=20261209f"></script>
-<script src="assets/js/app.js?v=20261209d"></script>
+<script src="assets/js/app.js?v=20261209g"></script>
 </body>
 </html>
