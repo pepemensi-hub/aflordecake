@@ -93,7 +93,8 @@ window.AFDC_FOTOS = {
   "Torta de cumple merengue": AFDC_IMG + "torta-cumple-merengue.webp",
   "Torta de cumple ganache": AFDC_IMG + "torta-cumple-ganache.webp",
   "Torta de cumpleaños": AFDC_IMG + "mini-torta-cumpleanos.webp",
-  "Lingote brownie": AFDC_IMG + "lingote-brownie.webp"
+  "Lingote brownie": AFDC_IMG + "lingote-brownie.webp",
+  "Torta de lima": AFDC_IMG + "torta-de-lima.webp"
 };
 
 /* Carta de respaldo: se muestra si no hay planilla o si Google no responde (copia del 2026-12-09). */
@@ -132,7 +133,7 @@ window.AFDC_SAMPLE = [
   { categoria: "Mini cakes", producto: "Apple crumble", precio: "8500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "" },
   { categoria: "Mini cakes", producto: "Torta reina de nuez", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "", destacado: "si" },
   { categoria: "Mini cakes", producto: "Mini lemon pie", precio: "8500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "lemon-pie.webp" },
-  { categoria: "Mini cakes", producto: "Torta de lima", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "" },
+  { categoria: "Mini cakes", producto: "Torta de lima", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "torta-de-lima.webp" },
   { categoria: "Mini cakes", producto: "Mini rogel", precio: "9000", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "rogel.webp" },
   { categoria: "Mini cakes", producto: "Cheesecake frutos rojos", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "cheesecake.webp" },
   { categoria: "Mini cakes", producto: "Mini cheesecake maracuyá", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "" },
