@@ -95,7 +95,8 @@ window.AFDC_FOTOS = {
   "Torta de cumpleaños": AFDC_IMG + "mini-torta-cumpleanos.webp",
   "Lingote brownie": AFDC_IMG + "lingote-brownie.webp",
   "Torta de lima": AFDC_IMG + "torta-de-lima.webp",
-  "Tiramisú": AFDC_IMG + "tiramisu.webp"
+  "Tiramisú": AFDC_IMG + "tiramisu.webp",
+  "Brownie cheesecake": AFDC_IMG + "brownie-cheesecake.webp"
 };
 
 /* Carta de respaldo: se muestra si no hay planilla o si Google no responde (copia del 2026-12-09). */
@@ -138,7 +139,7 @@ window.AFDC_SAMPLE = [
   { categoria: "Mini cakes", producto: "Mini rogel", precio: "9000", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "rogel.webp" },
   { categoria: "Mini cakes", producto: "Cheesecake frutos rojos", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "cheesecake.webp" },
   { categoria: "Mini cakes", producto: "Mini cheesecake maracuyá", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "" },
-  { categoria: "Mini cakes", producto: "Brownie cheesecake", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "" },
+  { categoria: "Mini cakes", producto: "Brownie cheesecake", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "brownie-cheesecake.webp" },
   { categoria: "Mini cakes", producto: "Mini mousse 2 chocolates", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "mousse-2-chocolates.webp" },
   { categoria: "Mini cakes", producto: "Lingote carrot cake", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "lingote-carrot-cake.webp" },
   { categoria: "Mini cakes", producto: "Lingote chocoavellanas", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "" },
