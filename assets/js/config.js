@@ -92,7 +92,8 @@ window.AFDC_FOTOS = {
   "Lemon pie": AFDC_IMG + "lemon-pie.webp",
   "Torta de cumple merengue": AFDC_IMG + "torta-cumple-merengue.webp",
   "Torta de cumple ganache": AFDC_IMG + "torta-cumple-ganache.webp",
-  "Torta de cumpleaños": AFDC_IMG + "mini-torta-cumpleanos.webp"
+  "Torta de cumpleaños": AFDC_IMG + "mini-torta-cumpleanos.webp",
+  "Lingote brownie": AFDC_IMG + "lingote-brownie.webp"
 };
 
 /* Carta de respaldo: se muestra si no hay planilla o si Google no responde (copia del 2026-12-09). */
@@ -139,7 +140,7 @@ window.AFDC_SAMPLE = [
   { categoria: "Mini cakes", producto: "Mini mousse 2 chocolates", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "mousse-2-chocolates.webp" },
   { categoria: "Mini cakes", producto: "Lingote carrot cake", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "carrot-cake.webp" },
   { categoria: "Mini cakes", producto: "Lingote chocoavellanas", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "" },
-  { categoria: "Mini cakes", producto: "Lingote brownie", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "" },
+  { categoria: "Mini cakes", producto: "Lingote brownie", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "lingote-brownie.webp" },
   { categoria: "Mini cakes", producto: "Mini torta de cumpleaños", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "mini-torta-cumpleanos.webp" },
   { categoria: "Mini cakes", producto: "Tiramisú", precio: "8500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "" }
 ];
