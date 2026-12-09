@@ -110,6 +110,7 @@ window.AFDC_FOTOS = {
   "Caja de 5 macarons": [AFDC_IMG + "macarons-5-a.webp", AFDC_IMG + "macarons-5-b.webp"],
   "Apple crumble": AFDC_IMG + "apple-crumble.webp",
   "Torta reina de nuez": AFDC_IMG + "torta-reina-de-nuez.webp",
+  "Cheesecake maracuyá": AFDC_IMG + "cheesecake-maracuya.webp",
   // "Categoría: Nombre" = foto sólo para esa categoría
   "Mini cakes: Torta de peras y almendras": [AFDC_IMG + "mini-peras-almendras-a.webp", AFDC_IMG + "mini-peras-almendras-b.webp"]
 };
@@ -153,7 +154,7 @@ window.AFDC_SAMPLE = [
   { categoria: "Mini cakes", producto: "Torta de lima", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "torta-de-lima.webp" },
   { categoria: "Mini cakes", producto: "Mini rogel", precio: "9000", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "rogel.webp" },
   { categoria: "Mini cakes", producto: "Cheesecake frutos rojos", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "cheesecake.webp" },
-  { categoria: "Mini cakes", producto: "Mini cheesecake maracuyá", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "" },
+  { categoria: "Mini cakes", producto: "Mini cheesecake maracuyá", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "cheesecake-maracuya.webp" },
   { categoria: "Mini cakes", producto: "Brownie cheesecake", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "brownie-cheesecake.webp" },
   { categoria: "Mini cakes", producto: "Mini mousse 2 chocolates", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "mousse-2-chocolates.webp" },
   { categoria: "Mini cakes", producto: "Lingote carrot cake", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "lingote-carrot-cake.webp" },
