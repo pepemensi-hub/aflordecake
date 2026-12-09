@@ -76,7 +76,7 @@ window.AFDC_FOTOS = {
   "Chupetin papa noel": AFDC_IMG + "chupetin-papa-noel.webp",
   "Baston de caramelo con tarjeta": AFDC_IMG + "baston-caramelo.webp",
   "Baston de caramelo con tarejta": AFDC_IMG + "baston-caramelo.webp",
-  "Paquete de biscottis": AFDC_IMG + "biscottis.webp",
+  "Paquete de biscottis": [AFDC_IMG + "biscottis-paquete.webp", AFDC_IMG + "biscottis-plato.webp"],
   "Stollen de frutos secos": AFDC_IMG + "stollen-frutos-secos.webp",
   "Stollen de chocolate": AFDC_IMG + "stollen-chocolate.webp",
   "Pavlova frutal": AFDC_IMG + "pavlova.webp",
@@ -109,7 +109,7 @@ window.AFDC_SAMPLE = [
   { categoria: "Navidad", producto: "Chupetín Papá Noel", precio: "2100", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "chupetin-papa-noel.webp", destacado: "si" },
   { categoria: "Navidad", producto: "Chupetín jengibre", precio: "2100", stock: "TRUE", descripcion: "", porciones: "", foto: "" },
   { categoria: "Navidad", producto: "Bastón de caramelo con tarjeta", precio: "2500", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "baston-caramelo.webp" },
-  { categoria: "Navidad", producto: "Paquete de biscottis", precio: "8000", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "biscottis.webp" },
+  { categoria: "Navidad", producto: "Paquete de biscottis", precio: "8000", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "biscottis-paquete.webp " + AFDC_IMG + "biscottis-plato.webp" },
   { categoria: "Navidad", producto: "Stollen de frutos secos", precio: "", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "stollen-frutos-secos.webp" },
   { categoria: "Navidad", producto: "Stollen de chocolate", precio: "", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "stollen-chocolate.webp" },
   // Big Cakes
