@@ -106,7 +106,8 @@ window.AFDC_FOTOS = {
   "Tiramisú": AFDC_IMG + "tiramisu.webp",
   "Brownie cheesecake": AFDC_IMG + "brownie-cheesecake.webp",
   "Caja de 12 macarons": [AFDC_IMG + "macarons-12-a.webp", AFDC_IMG + "macarons-12-b.webp"],
-  "Caja de 5 macarons": [AFDC_IMG + "macarons-5-a.webp", AFDC_IMG + "macarons-5-b.webp"]
+  "Caja de 5 macarons": [AFDC_IMG + "macarons-5-a.webp", AFDC_IMG + "macarons-5-b.webp"],
+  "Apple crumble": AFDC_IMG + "apple-crumble.webp"
 };
 
 /* Carta de respaldo: se muestra si no hay planilla o si Google no responde (copia del 2026-12-09). */
@@ -142,7 +143,7 @@ window.AFDC_SAMPLE = [
   { categoria: "Big Cakes", producto: "Torta de cumple con ganache", precio: "", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "torta-cumple-ganache.webp" },
   // Mini cakes
   { categoria: "Mini cakes", producto: "Mini torta de peras y almendras", precio: "8500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "" },
-  { categoria: "Mini cakes", producto: "Apple crumble", precio: "8500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "" },
+  { categoria: "Mini cakes", producto: "Apple crumble", precio: "8500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "apple-crumble.webp" },
   { categoria: "Mini cakes", producto: "Torta reina de nuez", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "", destacado: "si" },
   { categoria: "Mini cakes", producto: "Mini lemon pie", precio: "8500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "lemon-pie.webp" },
   { categoria: "Mini cakes", producto: "Torta de lima", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "torta-de-lima.webp" },
