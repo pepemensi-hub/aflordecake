@@ -68,7 +68,8 @@ window.AFDC_CONFIG = {
 var AFDC_IMG = "assets/img/productos/";
 /* Nombres que la web muestra distinto a como están en la planilla: "nombre en la planilla": "nombre en la web" */
 window.AFDC_NOMBRES = {
-  "Caja X 5 galletitas decoradas": "Box de galletitas 5 deseos 🌟"
+  "Caja X 5 galletitas decoradas": "Box de galletitas 5 deseos 🌟",
+  "Cajade 12 macarons": "Caja de 12 macarons"
 };
 
 window.AFDC_FOTOS = {
@@ -102,7 +103,8 @@ window.AFDC_FOTOS = {
   "Lingote brownie": AFDC_IMG + "lingote-brownie.webp",
   "Torta de lima": AFDC_IMG + "torta-de-lima.webp",
   "Tiramisú": AFDC_IMG + "tiramisu.webp",
-  "Brownie cheesecake": AFDC_IMG + "brownie-cheesecake.webp"
+  "Brownie cheesecake": AFDC_IMG + "brownie-cheesecake.webp",
+  "Caja de 12 macarons": [AFDC_IMG + "macarons-12-a.webp", AFDC_IMG + "macarons-12-b.webp"]
 };
 
 /* Carta de respaldo: se muestra si no hay planilla o si Google no responde (copia del 2026-12-09). */
@@ -110,7 +112,7 @@ window.AFDC_SAMPLE = [
   // Gifts & Box
   { categoria: "Gifts & Box", producto: "Blooming Box", precio: "65000", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "blooming-box.webp", destacado: "si" },
   { categoria: "Gifts & Box", producto: "Sunshine Box", precio: "60000", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "sunshine-box.webp" },
-  { categoria: "Gifts & Box", producto: "Caja de 12 macarons", precio: "37200", stock: "TRUE", descripcion: "", porciones: "12 unidades", foto: "" },
+  { categoria: "Gifts & Box", producto: "Caja de 12 macarons", precio: "37200", stock: "TRUE", descripcion: "", porciones: "12 unidades", foto: AFDC_IMG + "macarons-12-a.webp " + AFDC_IMG + "macarons-12-b.webp" },
   { categoria: "Gifts & Box", producto: "Caja de 5 macarons", precio: "15500", stock: "TRUE", descripcion: "", porciones: "5 unidades", foto: "" },
   // Navidad
   { categoria: "Navidad", producto: "Box de galletitas 5 deseos 🌟", precio: "15000", stock: "TRUE", descripcion: "", porciones: "5 unidades", foto: ["box-galletitas-5-deseos", "galletita-jengibre", "galletita-papa-noel", "galletita-estrella", "galletita-arbolito"].map((f) => AFDC_IMG + f + ".webp").join(" "), destacado: "si" },
