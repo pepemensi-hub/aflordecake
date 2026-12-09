@@ -42,7 +42,7 @@ window.AFDC_CONFIG = {
 
   // ID de la planilla de Google (lo que va entre /d/ y /edit en la URL).
   // La planilla tiene que estar compartida como "Cualquier persona con el enlace: Lector".
-  // Si queda vacío, el sitio muestra la carta de ejemplo de abajo.
+  // Si queda vacío, el sitio muestra la carta cargada abajo (AFDC_SAMPLE).
   sheetId: "",
   sheetTab: "productos",
 
@@ -61,21 +61,54 @@ window.AFDC_CONFIG = {
   leadDays: 3
 };
 
-/* Tienda de ejemplo: se usa sólo mientras no haya planilla conectada.
-   Mismas columnas que la planilla: categoria, producto, precio, stock (casilla), descripcion, porciones, foto. */
+/* Tienda: carta y precios de la planilla "productos" (actualizado 2026-12-09).
+   Fotos: assets/img/productos/. Columnas: categoria, producto, precio, stock, descripcion, porciones, foto, destacado.
+   Precio vacío = "A cotizar" por WhatsApp. stock "FALSE" = Sin stock. */
+var AFDC_IMG = "assets/img/productos/";
 window.AFDC_SAMPLE = [
-  { categoria: "Gifts & Box", producto: "Caja de macarons", precio: "18000", stock: "TRUE", descripcion: "Doce macarons surtidos: frambuesa y rosa, lima, maracuyá, chocolate amargo, dulce de leche y café.", porciones: "12 unidades", foto: "", destacado: "si" },
-  { categoria: "Gifts & Box", producto: "Box de cookies", precio: "12000", stock: "TRUE", descripcion: "Cookie Levain con nuez y Soy Fea pero Rica, lista para regalar.", porciones: "6 unidades", foto: "" },
-  { categoria: "Navidad", producto: "Pan dulce artesanal", precio: "24000", stock: "TRUE", descripcion: "Masa de fermentación lenta con frutos secos, frutas abrillantadas y glaseado de almendras.", porciones: "1 kg", foto: "", destacado: "si" },
-  { categoria: "Navidad", producto: "Tronco de Navidad", precio: "42000", stock: "TRUE", descripcion: "Bizcocho arrollado de chocolate, crema de avellanas y flores comestibles.", porciones: "10 porciones", foto: "", destacado: "si" },
-  { categoria: "Navidad", producto: "Cookies de jengibre", precio: "14000", stock: "TRUE", descripcion: "Decoradas a mano con glasé. Caja de 12, lista para regalar.", porciones: "12 unidades", foto: "" },
-  { categoria: "Big Cakes", producto: "Torta de chocolate y dulce de leche", precio: "52000", stock: "TRUE", descripcion: "Capas de bizcocho de chocolate, dulce de leche y ganache, con flores y crocante.", porciones: "12 porciones", foto: "", destacado: "si" },
-  { categoria: "Big Cakes", producto: "Tarta de matcha y frutos rojos", precio: "38000", stock: "TRUE", descripcion: "Crema de matcha sobre base de almendras, frutos rojos de estación.", porciones: "8 porciones", foto: "" },
-  { categoria: "Big Cakes", producto: "Torta de autor con flores", precio: "", stock: "TRUE", descripcion: "Diseñada para tu celebración: sabores, paleta y flores a elección.", porciones: "A cotizar", foto: "" },
-  { categoria: "Mini cakes", producto: "Torta de peras y almendras", precio: "8500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "" },
-  { categoria: "Mini cakes", producto: "Torta reina de nuez", precio: "9500", stock: "TRUE", descripcion: "Con dulce de leche, crema y frutillas.", porciones: "Individual", foto: "", destacado: "si" },
-  { categoria: "Mini cakes", producto: "Lemon pie", precio: "8500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "" },
-  { categoria: "Mini cakes", producto: "Cheesecake frutos rojos", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "" },
-  { categoria: "Mini cakes", producto: "Lingote carrot cake", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "assets/img/carrot-cake.webp" },
-  { categoria: "Mini cakes", producto: "Tiramisú", precio: "8500", stock: "FALSE", descripcion: "", porciones: "Individual", foto: "" }
+  // Gifts & Box
+  { categoria: "Gifts & Box", producto: "Blooming Box", precio: "65000", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "blooming-box.webp", destacado: "si" },
+  { categoria: "Gifts & Box", producto: "Sunshine Box", precio: "60000", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "sunshine-box.webp" },
+  { categoria: "Gifts & Box", producto: "Caja de 12 macarons", precio: "37200", stock: "TRUE", descripcion: "", porciones: "12 unidades", foto: "" },
+  { categoria: "Gifts & Box", producto: "Caja de 5 macarons", precio: "15500", stock: "TRUE", descripcion: "", porciones: "5 unidades", foto: "" },
+  // Navidad
+  { categoria: "Navidad", producto: "Caja de 5 galletitas decoradas", precio: "15000", stock: "TRUE", descripcion: "", porciones: "5 unidades", foto: AFDC_IMG + "galletitas-decoradas.webp", destacado: "si" },
+  { categoria: "Navidad", producto: "Galletita decorada", precio: "4000", stock: "TRUE", descripcion: "", porciones: "Por unidad", foto: AFDC_IMG + "galletitas-decoradas.webp", destacado: "si" },
+  { categoria: "Navidad", producto: "Borla de garrapiñada de nueces pecan", precio: "6500", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "borla-garrapinadas.webp" },
+  { categoria: "Navidad", producto: "Chupetín Papá Noel", precio: "2100", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "chupetin-papa-noel.webp", destacado: "si" },
+  { categoria: "Navidad", producto: "Chupetín jengibre", precio: "2100", stock: "TRUE", descripcion: "", porciones: "", foto: "" },
+  { categoria: "Navidad", producto: "Bastón de caramelo con tarjeta", precio: "2500", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "baston-caramelo.webp" },
+  { categoria: "Navidad", producto: "Paquete de biscottis", precio: "8000", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "biscottis.webp" },
+  { categoria: "Navidad", producto: "Stollen de frutos secos", precio: "", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "stollen-frutos-secos.webp" },
+  { categoria: "Navidad", producto: "Stollen de chocolate", precio: "", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "stollen-chocolate.webp" },
+  // Big Cakes
+  { categoria: "Big Cakes", producto: "Pavlova frutal", precio: "56000", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "pavlova.webp" },
+  { categoria: "Big Cakes", producto: "Tarta de frutillas", precio: "56000", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "tarta-frutal.webp" },
+  { categoria: "Big Cakes", producto: "Brownie con merengue", precio: "56000", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "brownie-merengue.webp" },
+  { categoria: "Big Cakes", producto: "Mousse 2 chocolates", precio: "56000", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "mousse-2-chocolates.webp" },
+  { categoria: "Big Cakes", producto: "Cheesecake de maracuyá", precio: "56000", stock: "TRUE", descripcion: "", porciones: "", foto: "" },
+  { categoria: "Big Cakes", producto: "Cheesecake", precio: "56000", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "cheesecake.webp" },
+  { categoria: "Big Cakes", producto: "Cheese brownie", precio: "56000", stock: "TRUE", descripcion: "", porciones: "", foto: "" },
+  { categoria: "Big Cakes", producto: "Carrot cake", precio: "55000", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "carrot-cake.webp" },
+  { categoria: "Big Cakes", producto: "Rogel", precio: "55000", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "rogel.webp" },
+  { categoria: "Big Cakes", producto: "Lemon pie", precio: "55000", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "lemon-pie.webp" },
+  { categoria: "Big Cakes", producto: "Torta de peras y almendras", precio: "54000", stock: "TRUE", descripcion: "", porciones: "", foto: "" },
+  { categoria: "Big Cakes", producto: "Torta de cumple con merengue", precio: "", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "torta-cumple-merengue.webp" },
+  { categoria: "Big Cakes", producto: "Torta de cumple con ganache", precio: "", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "torta-cumple-ganache.webp" },
+  // Mini cakes
+  { categoria: "Mini cakes", producto: "Mini torta de peras y almendras", precio: "8500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "" },
+  { categoria: "Mini cakes", producto: "Apple crumble", precio: "8500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "" },
+  { categoria: "Mini cakes", producto: "Torta reina de nuez", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "", destacado: "si" },
+  { categoria: "Mini cakes", producto: "Mini lemon pie", precio: "8500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "lemon-pie.webp" },
+  { categoria: "Mini cakes", producto: "Torta de lima", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "" },
+  { categoria: "Mini cakes", producto: "Mini rogel", precio: "9000", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "rogel.webp" },
+  { categoria: "Mini cakes", producto: "Cheesecake frutos rojos", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "cheesecake.webp" },
+  { categoria: "Mini cakes", producto: "Mini cheesecake maracuyá", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "" },
+  { categoria: "Mini cakes", producto: "Brownie cheesecake", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "" },
+  { categoria: "Mini cakes", producto: "Mini mousse 2 chocolates", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "mousse-2-chocolates.webp" },
+  { categoria: "Mini cakes", producto: "Lingote carrot cake", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: AFDC_IMG + "carrot-cake.webp" },
+  { categoria: "Mini cakes", producto: "Lingote chocoavellanas", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "" },
+  { categoria: "Mini cakes", producto: "Lingote brownie", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "" },
+  { categoria: "Mini cakes", producto: "Mini torta de cumpleaños", precio: "9500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "" },
+  { categoria: "Mini cakes", producto: "Tiramisú", precio: "8500", stock: "TRUE", descripcion: "", porciones: "Individual", foto: "" }
 ];
