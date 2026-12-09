@@ -16,7 +16,8 @@
   const fmt = (n) => (n ? money.format(n) : "");
 
   const yes = (v) => /^(si|sí|s|x|1|true|yes|y)$/i.test(String(v ?? "").trim());
-  const no = (v) => /^(no|n|0|false|agotado)$/i.test(String(v ?? "").trim());
+  const no = (v) => /^(no|n|0|false|agotado|sin stock|no disponible)$/i.test(String(v ?? "").trim());
+  const clean = (s) => { const t = String(s ?? "").replace(/\s+/g, " ").trim(); return t.charAt(0).toUpperCase() + t.slice(1); };
 
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
@@ -54,8 +55,11 @@
     return body.map((r) => Object.fromEntries(keys.map((k, i) => [k, (r[i] ?? "").trim()])));
   }
 
-  async function loadSheet(tab) {
-    const url = `https://docs.google.com/spreadsheets/d/${CFG.sheetId}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(tab)}`;
+  async function loadSheet(tab, asShown) {
+    // asShown: exporta la pestaña tal como se ve (sin que Google adivine tipos ni encabezados)
+    const url = asShown
+      ? `https://docs.google.com/spreadsheets/d/${CFG.sheetId}/export?format=csv${CFG.sheetGid != null ? "&gid=" + CFG.sheetGid : ""}`
+      : `https://docs.google.com/spreadsheets/d/${CFG.sheetId}/gviz/tq?tqx=out:csv&headers=1&sheet=${encodeURIComponent(tab)}`;
     const res = await fetch(url, { cache: "no-store" });
     if (!res.ok) throw new Error(`HTTP ${res.status}`);
     const text = await res.text();
@@ -66,17 +70,23 @@
   /* Normaliza una fila de la planilla (acepta variantes de nombres de columna) */
   const pick = (o, ...names) => { for (const n of names) if (o[n] !== undefined && o[n] !== "") return o[n]; return ""; };
   const normProduct = (r, i) => ({
-    id: keyOf(pick(r, "nombre", "producto", "titulo")) || "p" + i,
-    nombre: pick(r, "nombre", "producto", "titulo"),
-    categoria: pick(r, "categoria", "categorias", "tipo") || "Otros",
+    id: keyOf(pick(r, "categoria", "categorias", "tipo")) + "-" + (keyOf(pick(r, "nombre", "producto", "titulo")) || "p" + i),
+    nombre: clean(pick(r, "nombre", "producto", "titulo")),
+    categoria: clean(pick(r, "categoria", "categorias", "tipo")) || "Otros",
     descripcion: pick(r, "descripcion", "detalle"),
     precio: toNumber(pick(r, "precio", "valor")),
     porciones: pick(r, "porciones", "tamano", "medida"),
-    foto: photoUrl(pick(r, "foto", "imagen", "fotos", "image")),
+    // sin foto en la planilla: usa la foto guardada en el sitio para ese producto (config.js → AFDC_FOTOS)
+    foto: photoUrl(pick(r, "foto", "imagen", "fotos", "image")) || fotoLocal(pick(r, "nombre", "producto", "titulo")),
     destacado: yes(pick(r, "destacado", "nuevo")),
     disponible: !no(pick(r, "disponible", "stock")),
     orden: Number(pick(r, "orden")) || 999
   });
+
+  const fotosLocales = Object.fromEntries(Object.entries(window.AFDC_FOTOS || {}).map(([k, v]) => [keyOf(k), v]));
+  const fotoLocal = (nombre) => fotosLocales[keyOf(nombre)] || "";
+  // nombre para el pedido: si el mismo producto está en dos categorías, aclara cuál
+  const bagName = (p) => products.some((x) => x !== p && keyOf(x.nombre) === keyOf(p.nombre)) ? `${p.nombre} (${p.categoria})` : p.nombre;
 
   /* ---------------- estado ---------------- */
   let products = [];
@@ -145,7 +155,7 @@
   function addToBag(id) {
     const p = products.find((x) => x.id === id); if (!p) return;
     const line = bag.find((l) => l.id === id);
-    line ? line.qty++ : bag.push({ id, nombre: p.nombre, precio: p.precio, qty: 1 });
+    line ? line.qty++ : bag.push({ id, nombre: bagName(p), precio: p.precio, qty: 1 });
     saveBag();
     const c = $("[data-bag-count]"); c.classList.remove("bump"); void c.offsetWidth; c.classList.add("bump");
     toast(`Sumaste "${p.nombre}"`);
@@ -671,8 +681,8 @@
     }
     if (CFG.sheetId && CFG.reviewsTab) {
       try {
-        const rows = await loadSheet(CFG.reviewsTab);
-        renderReviews(rows.map((r) => ({ autor: pick(r, "autor", "nombre"), texto: pick(r, "texto", "resena", "comentario"), estrellas: pick(r, "estrellas", "puntaje") || 5, fecha: pick(r, "fecha") })), "Reseñas publicadas en Google");
+        const rows = (await loadSheet(CFG.reviewsTab)).filter((r) => pick(r, "texto", "resena", "comentario") && pick(r, "autor", "nombre"));
+        if (rows.length) renderReviews(rows.map((r) => ({ autor: pick(r, "autor", "nombre"), texto: pick(r, "texto", "resena", "comentario"), estrellas: pick(r, "estrellas", "puntaje") || 5, fecha: pick(r, "fecha") })), "Reseñas publicadas en Google");
       } catch (err) { console.warn("Sin pestaña de reseñas:", err); }
     }
   }
@@ -702,14 +712,16 @@
     const status = $("[data-status]");
     if (CFG.sheetId) {
       try {
-        const rows = await loadSheet(CFG.sheetTab);
+        const rows = (await loadSheet(CFG.sheetTab, true)).filter((r) => pick(r, "nombre", "producto", "titulo"));
         if (!rows.length) throw new Error("Planilla vacía");
         rawP = rows;
       } catch (err) {
-        console.warn("No se pudo leer la planilla:", err);
-        rawP = [];
+        // si Google falla, queda la carta guardada en config.js
+        console.warn("No se pudo leer la planilla, uso la carta guardada:", err);
+        if (!rawP?.length) {
         status.hidden = false;
         status.innerHTML = `No pudimos cargar la tienda actualizada. <a href="${waLink("Hola! Me pasan la carta?")}" target="_blank" rel="noopener">Pedila por WhatsApp</a>.`;
+        }
       }
     }
     products = rawP.map((r, i) => normProduct(Object.fromEntries(Object.entries(r).map(([k, v]) => [keyOf(k), v])), i))

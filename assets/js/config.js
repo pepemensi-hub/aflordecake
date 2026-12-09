@@ -42,8 +42,10 @@ window.AFDC_CONFIG = {
 
   // ID de la planilla de Google (lo que va entre /d/ y /edit en la URL).
   // La planilla tiene que estar compartida como "Cualquier persona con el enlace: Lector".
-  // Si queda vacío, el sitio muestra la carta cargada abajo (AFDC_SAMPLE).
-  sheetId: "",
+  // Si queda vacío (o Google no responde), el sitio muestra la carta de respaldo de abajo.
+  sheetId: "12gwWb4fSncXL5yOiQ1Iri58bfi3mz-2O_y8hTRXNUaA",
+  // Pestaña de productos: se lee la primera pestaña de la planilla (o la de este gid)
+  sheetGid: null,
   sheetTab: "productos",
 
   currency: "ARS",
@@ -61,10 +63,37 @@ window.AFDC_CONFIG = {
   leadDays: 3
 };
 
-/* Tienda: carta y precios de la planilla "productos" (actualizado 2026-12-09).
-   Fotos: assets/img/productos/. Columnas: categoria, producto, precio, stock, descripcion, porciones, foto, destacado.
-   Precio vacío = "A cotizar" por WhatsApp. stock "FALSE" = Sin stock. */
+/* Fotos de productos guardadas en el sitio. Si la planilla no trae foto,
+   se usa la de acá buscando por nombre (no importan mayúsculas, tildes ni espacios). */
 var AFDC_IMG = "assets/img/productos/";
+window.AFDC_FOTOS = {
+  "Blooming box": AFDC_IMG + "blooming-box.webp",
+  "Sunshine box": AFDC_IMG + "sunshine-box.webp",
+  "Caja X 5 galletitas decoradas": AFDC_IMG + "galletitas-decoradas.webp",
+  "Galletita decorada x u": AFDC_IMG + "galletita-decorada.webp",
+  "Garrapiñada de nueces pecan borla": AFDC_IMG + "borla-garrapinadas.webp",
+  "Chupetin papa noel": AFDC_IMG + "chupetin-papa-noel.webp",
+  "Baston de caramelo con tarjeta": AFDC_IMG + "baston-caramelo.webp",
+  "Baston de caramelo con tarejta": AFDC_IMG + "baston-caramelo.webp",
+  "Paquete de biscottis": AFDC_IMG + "biscottis.webp",
+  "Stollen de frutos secos": AFDC_IMG + "stollen-frutos-secos.webp",
+  "Stollen de chocolate": AFDC_IMG + "stollen-chocolate.webp",
+  "Pavlova frutal": AFDC_IMG + "pavlova.webp",
+  "Tarta de frutillas": AFDC_IMG + "tarta-frutal.webp",
+  "Brownie con merengue": AFDC_IMG + "brownie-merengue.webp",
+  "Mousse 2 chocolates": AFDC_IMG + "mousse-2-chocolates.webp",
+  "Mousse 2 chocos": AFDC_IMG + "mousse-2-chocolates.webp",
+  "Cheese cake": AFDC_IMG + "cheesecake.webp",
+  "Cheesecake frutos rojos": AFDC_IMG + "cheesecake.webp",
+  "Carrot cake": AFDC_IMG + "carrot-cake.webp",
+  "Lingote carrot cake": AFDC_IMG + "carrot-cake.webp",
+  "Rogel": AFDC_IMG + "rogel.webp",
+  "Lemon pie": AFDC_IMG + "lemon-pie.webp",
+  "Torta de cumple merengue": AFDC_IMG + "torta-cumple-merengue.webp",
+  "Torta de cumple ganache": AFDC_IMG + "torta-cumple-ganache.webp"
+};
+
+/* Carta de respaldo: se muestra si no hay planilla o si Google no responde (copia del 2026-12-09). */
 window.AFDC_SAMPLE = [
   // Gifts & Box
   { categoria: "Gifts & Box", producto: "Blooming Box", precio: "65000", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "blooming-box.webp", destacado: "si" },
@@ -73,7 +102,7 @@ window.AFDC_SAMPLE = [
   { categoria: "Gifts & Box", producto: "Caja de 5 macarons", precio: "15500", stock: "TRUE", descripcion: "", porciones: "5 unidades", foto: "" },
   // Navidad
   { categoria: "Navidad", producto: "Caja de 5 galletitas decoradas", precio: "15000", stock: "TRUE", descripcion: "", porciones: "5 unidades", foto: AFDC_IMG + "galletitas-decoradas.webp", destacado: "si" },
-  { categoria: "Navidad", producto: "Galletita decorada", precio: "4000", stock: "TRUE", descripcion: "", porciones: "Por unidad", foto: AFDC_IMG + "galletitas-decoradas.webp", destacado: "si" },
+  { categoria: "Navidad", producto: "Galletita decorada", precio: "4000", stock: "TRUE", descripcion: "", porciones: "Por unidad", foto: AFDC_IMG + "galletita-decorada.webp", destacado: "si" },
   { categoria: "Navidad", producto: "Borla de garrapiñada de nueces pecan", precio: "6500", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "borla-garrapinadas.webp" },
   { categoria: "Navidad", producto: "Chupetín Papá Noel", precio: "2100", stock: "TRUE", descripcion: "", porciones: "", foto: AFDC_IMG + "chupetin-papa-noel.webp", destacado: "si" },
   { categoria: "Navidad", producto: "Chupetín jengibre", precio: "2100", stock: "TRUE", descripcion: "", porciones: "", foto: "" },
